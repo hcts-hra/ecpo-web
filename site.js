@@ -10,7 +10,21 @@
     '<nav>' + menu.map(function (m) {
       var on = m[0] === page ? ' class="active" aria-current="page"' : '';
       return '<a href="' + m[1] + '"' + on + '><span class="arrow"></span>' + m[2] + '</a>';
-    }).join('') + '</nav></div>';
+    }).join('') + '</nav></div><button id="pull" type="button" aria-label="Show header and menu"></button>';
+
+  var header = document.getElementById("header"), openedAt = 0;
+  function onScroll() {
+    // ignore the first pixels after opening, so a trembling touchpad does not close it at once
+    if (header.classList.contains("open") && Math.abs(window.scrollY - openedAt) < 20) return;
+    header.classList.remove("open");
+    header.classList.toggle("stuck", window.scrollY >= 257);
+  }
+  document.getElementById("pull").addEventListener("click", function () {
+    openedAt = window.scrollY;
+    header.classList.add("open");
+  });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   document.getElementById("footer").innerHTML =
     '<div class="legal">&copy; University of Heidelberg &middot; <a href="' + DB + '">ECPO database</a> &middot; <a href="' + DB + 'privacy-policy.php">Privacy policy (database)</a></div>' +
