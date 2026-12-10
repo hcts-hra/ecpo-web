@@ -1,0 +1,45 @@
+// Shared header, footer and lists. Each page sets <body data-page="...">.
+(function () {
+  var DB = "https://ecpo.cats.uni-heidelberg.de/ecpo/";
+  var page = document.body.getAttribute("data-page");
+  var menu = [["home", "index.html", "Home"], ["news", "news.html", "News"],
+              ["updates", "updates.html", "Updates"], ["db", DB, "Database"]];
+
+  document.getElementById("header").innerHTML =
+    '<div class="row head"><a href="index.html"><img class="logo" src="assets/ecpo-logo.png" alt="Early Chinese Periodicals Online"></a>' +
+    '<nav>' + menu.map(function (m) {
+      var on = m[0] === page ? ' class="active" aria-current="page"' : '';
+      return '<a href="' + m[1] + '"' + on + '><span class="arrow"></span>' + m[2] + '</a>';
+    }).join('') + '</nav></div>';
+
+  document.getElementById("footer").innerHTML =
+    '<div class="legal">&copy; University of Heidelberg &middot; <a href="' + DB + '">ECPO database</a> &middot; <a href="' + DB + 'privacy-policy.php">Privacy policy (database)</a></div>' +
+    '<div class="partners"><div class="row">' +
+    '<a href="https://konfuzius-institut-heidelberg.de/"><img src="assets/konfuzius.png" alt="Konfuzius Institut"></a>' +
+    '<a href="https://www.hcts.uni-heidelberg.de/"><img src="assets/htcs.png" alt="Heidelberg Centre for Transcultural Studies"></a>' +
+    '</div></div>';
+
+  function day(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+  function news(list) {
+    return list.map(function (n) {
+      return '<article class="entry"><p class="date">' + day(n.date) + '</p><h2>' + n.title + '</h2><p>' + n.text + '</p></article>';
+    }).join('');
+  }
+  function updates(list) {
+    return list.map(function (u) {
+      return '<article class="entry"><h2>' + day(u.date) + '</h2><ul class="changes">' + u.items.map(function (i) {
+        return '<li><span class="tag' + (i[0] === "Security" ? ' sec' : '') + '">' + i[0] + '</span><span>' + i[1] + '</span></li>';
+      }).join('') + '</ul></article>';
+    }).join('');
+  }
+
+  var N = window.ECPO_NEWS || [], U = window.ECPO_UPDATES || [];
+  if (U.length) fill("status", "Last update of the live system: <strong>" + day(U[0].date) + "</strong>");
+  fill("news-latest", news(N.slice(0, 3)));
+  fill("news-all", news(N));
+  fill("updates-latest", updates(U.slice(0, 2)));
+  fill("updates-all", updates(U));
+})();

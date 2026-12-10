@@ -1,0 +1,47 @@
+/* Colours and layout follow the ECPO database front end. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #3c3b38; color: #fff; font: 16px/1.6 "Open Sans", Helvetica, Arial, sans-serif; }
+a { color: #8cc8ee; }
+.row { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+#header { background: url(assets/header.jpg) left center / cover no-repeat; min-height: 307px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; min-height: 307px; }
+.logo { width: 283px; max-width: 100%; height: auto; display: block; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 8px; }
+nav a { width: 93px; height: 93px; padding: 8px; background: #008cba; color: #fff; text-decoration: none;
+        display: flex; flex-direction: column; justify-content: space-between; transition: background-color .3s; }
+nav a:hover, nav a:focus-visible, nav a.active { background: #4fa2d8; }
+.arrow { width: 20px; height: 20px; margin-left: 6px; border-right: 3px solid red; border-bottom: 3px solid red; transform: rotate(45deg); }
+nav a.active .arrow { border-color: #fff; }
+
+.band { background: #931d35; padding: 36px 0; }
+.band h1 { margin: 0; font-size: 1.6rem; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; }
+.band p { margin: 6px 0 0; }
+
+main { padding: 24px 0 40px; min-height: 280px; }
+main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; margin: 24px 0 0; }
+.entry { border-bottom: 1px dashed #aaa; padding: 18px 0; }
+.entry h2 { margin: 0 0 8px; font-size: 1.125rem; font-weight: normal; letter-spacing: 1px; }
+.entry p { margin: 0; }
+.entry .date { color: #c9c7c2; font-size: .85rem; }
+.changes { list-style: none; margin: 0; padding: 0; }
+.changes li { display: flex; gap: 12px; padding: 4px 0; }
+.tag { flex: 0 0 150px; align-self: flex-start; background: #5d87b7; font-size: .78rem; padding: 1px 8px; }
+.tag.sec { background: #c02948; }
+.more { margin-top: 14px; }
+
+.legal { background: #931d35; padding: 10px 16px; text-align: center; font-size: .85rem; }
+.legal a { color: #fff; }
+.partners { background: #60b0e3; padding: 25px 0; }
+.partners .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.partners img { display: block; max-width: 100%; }
+
+@media (max-width: 640px) {
+  .head { justify-content: center; padding-top: 16px; }
+  .logo { width: 220px; }
+  nav a { width: 76px; height: 76px; font-size: .85rem; }
+  .changes li { flex-direction: column; gap: 4px; }
+  .tag { flex-basis: auto; }
+  .partners .row { justify-content: center; }
+}
+@media print { #header, #footer { display: none; } body { background: #fff; color: #000; } }
