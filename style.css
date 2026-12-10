@@ -4,21 +4,28 @@ body { margin: 0; background: #3c3b38; color: #fff; font: 16px/1.6 "Open Sans", 
 a { color: #8cc8ee; }
 .row { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
 
-#header { background: url(assets/header.jpg) left center / cover no-repeat; min-height: 307px; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; min-height: 307px; }
+/* Like the database: the header scrolls out of view, a 50px strip with an arrow stays to pull it down again. */
+#header { position: sticky; top: -257px; z-index: 10; height: 307px; background: url(assets/header.jpg) left center / cover no-repeat; }
+#header.stuck { transition: top .5s ease; }
+#header.open { top: 0; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#pull { position: absolute; left: 0; bottom: 0; width: 100%; height: 50px; padding: 0; border: 0; background: transparent; cursor: pointer; display: none; }
+#pull::before { content: ""; display: block; width: 22px; height: 22px; margin: 6px auto 0; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg); }
+#header.stuck:not(.open) #pull { display: block; }
+#header.stuck:not(.open) .head { visibility: hidden; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; height: 307px; }
 .logo { width: 283px; max-width: 100%; height: auto; display: block; }
 nav { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 8px; }
-nav a { width: 93px; height: 93px; padding: 8px; background: #008cba; color: #fff; text-decoration: none;
+nav a { width: 93px; height: 93px; padding: 8px; background: #fff; color: #000; font-size: 1.1rem; font-weight: 300; text-decoration: none;
         display: flex; flex-direction: column; justify-content: space-between; transition: background-color .3s; }
-nav a:hover, nav a:focus-visible, nav a.active { background: #4fa2d8; }
+nav a:hover, nav a:focus-visible, nav a.active { background: #4fa2d8; color: #fff; }
 .arrow { width: 20px; height: 20px; margin-left: 6px; border-right: 3px solid red; border-bottom: 3px solid red; transform: rotate(45deg); }
-nav a.active .arrow { border-color: #fff; }
+nav a:hover .arrow, nav a:focus-visible .arrow, nav a.active .arrow { border-color: #fff; }
 
 .band { background: #931d35; padding: 36px 0; }
 .band h1 { margin: 0; font-size: 1.6rem; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; }
 .band p { margin: 6px 0 0; }
 
-main { padding: 24px 0 40px; min-height: 280px; }
+main { padding: 24px 0 40px; min-height: calc(100vh - 50px); } /* short pages can scroll the header away too */
 main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; text-transform: uppercase; margin: 24px 0 0; }
 .entry { border-bottom: 1px dashed #aaa; padding: 18px 0; }
 .entry h2 { margin: 0 0 8px; font-size: 1.125rem; font-weight: normal; letter-spacing: 1px; }
@@ -37,11 +44,13 @@ main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; t
 .partners img { display: block; max-width: 100%; }
 
 @media (max-width: 640px) {
-  .head { justify-content: center; padding-top: 16px; }
-  .logo { width: 220px; }
-  nav a { width: 76px; height: 76px; font-size: .85rem; }
+  .head { flex-direction: column; justify-content: center; gap: 16px; }
+  .logo { width: 200px; }
+  nav { flex-wrap: nowrap; gap: 6px; padding: 0; }
+  nav a { width: 76px; height: 76px; padding: 6px; font-size: .85rem; }
   .changes li { flex-direction: column; gap: 4px; }
   .tag { flex-basis: auto; }
   .partners .row { justify-content: center; }
 }
+@media (max-width: 360px) { nav a { width: 66px; font-size: .75rem; } }
 @media print { #header, #footer { display: none; } body { background: #fff; color: #000; } }
