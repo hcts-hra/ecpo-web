@@ -2,6 +2,13 @@
 // - list only changes that are already running on the live server
 // - no details on security fixes, no server paths, file names or package names
 // area: "Public site", "Editing", "Agents", "Women's magazines" or "Security"
+//
+// Optional highlight line under the date, with an optional link to a page of its own
+// (copy topic-template.html for that page):
+//   { date: "2027-01-15",
+//     note: "One sentence about something special.",
+//     link: "my-topic.html",
+//     items: [ ["Public site", "..."] ]},
 window.ECPO_UPDATES = [
   { date: "2026-12-04", items: [
     ["Editing", "Simple search ignores spaces before and after the search term; checkboxes corrected."],

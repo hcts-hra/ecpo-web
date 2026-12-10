@@ -44,7 +44,8 @@
   }
   function updates(list) {
     return list.map(function (u) {
-      return '<article class="entry"><h2>' + day(u.date) + '</h2><ul class="changes">' + u.items.map(function (i) {
+      var note = u.note ? '<p class="note">' + u.note + (u.link ? ' <a href="' + u.link + '">More information</a>' : '') + '</p>' : '';
+      return '<article class="entry"><h2>' + day(u.date) + '</h2>' + note + '<ul class="changes">' + u.items.map(function (i) {
         return '<li><span class="tag' + (i[0] === "Security" ? ' sec' : '') + '">' + i[0] + '</span><span>' + i[1] + '</span></li>';
       }).join('') + '</ul></article>';
     }).join('');

@@ -31,6 +31,7 @@ main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; t
 .entry h2 { margin: 0 0 8px; font-size: 1.125rem; font-weight: normal; letter-spacing: 1px; }
 .entry p { margin: 0; }
 .entry .date { color: #c9c7c2; font-size: .85rem; }
+.entry .note { margin: 0 0 12px; padding: 2px 0 2px 12px; border-left: 4px solid #4fa2d8; font-size: 1.05rem; }
 .changes { list-style: none; margin: 0; padding: 0; }
 .changes li { display: flex; gap: 12px; padding: 4px 0; }
 .tag { flex: 0 0 150px; align-self: flex-start; background: #5d87b7; font-size: .78rem; padding: 1px 8px; }
