@@ -27,7 +27,7 @@
   onScroll();
 
   document.getElementById("footer").innerHTML =
-    '<div class="legal">&copy; University of Heidelberg &middot; <a href="' + DB + '">ECPO database</a> &middot; <a href="' + DB + 'privacy-policy.php">Privacy policy (database)</a></div>' +
+    '<div class="legal">&copy; University of Heidelberg &middot; <a href="' + DB + '">ECPO database</a> &middot; <a href="https://www.uni-heidelberg.de/en/imprint">Imprint</a> &middot; <a href="privacy.html">Privacy</a></div>' +
     '<div class="partners"><div class="row">' +
     '<a href="https://konfuzius-institut-heidelberg.de/"><img src="assets/konfuzius.png" alt="Konfuzius Institut"></a>' +
     '<a href="https://www.hcts.uni-heidelberg.de/"><img src="assets/htcs.png" alt="Heidelberg Centre for Transcultural Studies"></a>' +
