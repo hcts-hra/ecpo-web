@@ -3,7 +3,7 @@
 window.ECPO_NEWS = [
   {
     date: "2026-12-10",
-    title: "A page for ECPO news",
-    text: "This page collects news about Early Chinese Periodicals Online (ECPO) and documents recent updates to the database software. More sections will follow."
+    title: "ECPO news and updates page launched",
+    text: "Early Chinese Periodicals Online (ECPO) now has a page for project news and software updates. It accompanies the <a href='https://ecpo.cats.uni-heidelberg.de/ecpo/'>ECPO database</a> and will grow over time."
   }
 ];
