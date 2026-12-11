@@ -6,7 +6,7 @@
               ["updates", "updates.html", "Updates"], ["db", DB, "Database"]];
 
   document.getElementById("header").innerHTML =
-    '<div class="row head"><a href="index.html"><img class="logo" src="assets/ecpo-logo.png" alt="Early Chinese Periodicals Online"></a>' +
+    '<div class="row head"><a class="brand" href="index.html"><img class="logo" src="assets/ecpo-logo.png" alt="Early Chinese Periodicals Online"><span class="sash">News &middot; GitHub</span></a>' +
     '<nav>' + menu.map(function (m) {
       var on = m[0] === page ? ' class="active" aria-current="page"' : '';
       return '<a href="' + m[1] + '"' + on + '><span class="arrow"></span>' + m[2] + '</a>';

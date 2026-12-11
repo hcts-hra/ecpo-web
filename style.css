@@ -14,6 +14,8 @@ a { color: #8cc8ee; }
 #header.stuck:not(.open) .head { visibility: hidden; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; height: 307px; }
 .logo { width: 283px; max-width: 100%; height: auto; display: block; }
+.brand { position: relative; display: block; overflow: hidden; } /* clips the ends of the sash */
+.sash { position: absolute; right: -48px; bottom: 36px; width: 190px; transform: rotate(-45deg); background: #4fa2d8; color: #fff; text-align: center; font-size: .8rem; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; line-height: 26px; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
 nav { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 8px; }
 nav a { width: 93px; height: 93px; padding: 8px; background: #fff; color: #000; font-size: 1.1rem; font-weight: 300; text-decoration: none;
         display: flex; flex-direction: column; justify-content: space-between; transition: background-color .3s; }
@@ -47,6 +49,7 @@ main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; t
 @media (max-width: 640px) {
   .head { flex-direction: column; justify-content: center; gap: 16px; }
   .logo { width: 200px; }
+  .sash { right: -56px; bottom: 24px; font-size: .68rem; line-height: 20px; }
   nav { flex-wrap: nowrap; gap: 6px; padding: 0; }
   nav a { width: 76px; height: 76px; padding: 6px; font-size: .85rem; }
   .changes li { flex-direction: column; gap: 4px; }
