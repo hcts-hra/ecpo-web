@@ -10,6 +10,10 @@
 //     link: "my-topic.html",
 //     items: [ ["Public site", "..."] ]},
 window.ECPO_UPDATES = [
+  { date: "2026-12-11", items: [
+    ["Editing", "Unused older functions removed from the editing area."],
+    ["Agents", "Corrected data export; additional export with one row per agent."]
+  ]},
   { date: "2026-12-04", items: [
     ["Editing", "Simple search ignores spaces before and after the search term; checkboxes corrected."],
     ["Agents", "Name notes are handled correctly when person records are merged."]
