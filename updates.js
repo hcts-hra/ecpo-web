@@ -10,6 +10,10 @@
 //     link: "my-topic.html",
 //     items: [ ["Public site", "..."] ]},
 window.ECPO_UPDATES = [
+  { date: "2026-12-14", items: [
+    ["Public site", "Full texts and translations are now shown where available; machine translations are marked as such."],
+    ["Public site", "Information on citing ECPO and on licences added to the About page."]
+  ]},
   { date: "2026-12-11", items: [
     ["Editing", "Unused older functions removed from the editing area."],
     ["Agents", "Corrected data export; additional export with one row per agent."]
