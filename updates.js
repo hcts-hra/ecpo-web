@@ -10,6 +10,12 @@
 //     link: "my-topic.html",
 //     items: [ ["Public site", "..."] ]},
 window.ECPO_UPDATES = [
+  { date: "2026-12-15",
+    note: "Which periodicals have full texts, and which are still in preparation.",
+    link: "full-text.html",
+    items: [
+    ["Public site", "Uncorrected OCR full texts added for one issue each of five medical periodicals (134 items)."]
+  ]},
   { date: "2026-12-14",
     note: "Where full texts come from and which periodicals have them.",
     link: "full-text.html",
