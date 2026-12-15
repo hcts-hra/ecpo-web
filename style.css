@@ -39,6 +39,9 @@ main h2.section { font-size: 1.3rem; font-weight: normal; letter-spacing: 1px; t
 .tag { flex: 0 0 150px; align-self: flex-start; background: #5d87b7; font-size: .78rem; padding: 1px 8px; }
 .tag.sec { background: #c02948; }
 .more { margin-top: 14px; }
+table.status { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: .95rem; }
+table.status th, table.status td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px dashed #aaa; }
+table.status th { font-weight: normal; color: #c9c7c2; font-size: .85rem; }
 
 .legal { background: #931d35; padding: 10px 16px; text-align: center; font-size: .85rem; }
 .legal a { color: #fff; }

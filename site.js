@@ -3,7 +3,8 @@
   var DB = "https://ecpo.cats.uni-heidelberg.de/ecpo/";
   var page = document.body.getAttribute("data-page");
   var menu = [["home", "index.html", "Home"], ["news", "news.html", "News"],
-              ["updates", "updates.html", "Updates"], ["db", DB, "Database"]];
+              ["updates", "updates.html", "Updates"], ["topics", "topics.html", "Topics"],
+              ["db", DB, "Database"]];
 
   document.getElementById("header").innerHTML =
     '<div class="row head"><a class="brand" href="index.html"><img class="logo" src="assets/ecpo-logo.png" alt="Early Chinese Periodicals Online"><span class="sash">News &middot; GitHub</span></a>' +
@@ -51,7 +52,14 @@
     }).join('');
   }
 
-  var N = window.ECPO_NEWS || [], U = window.ECPO_UPDATES || [];
+  function topics(list) {
+    return list.map(function (t) {
+      return '<article class="entry"><h2><a href="' + t.file + '">' + t.title + '</a></h2><p>' + t.text + '</p><p class="date">Status: ' + day(t.date) + '</p></article>';
+    }).join('');
+  }
+
+  var N = window.ECPO_NEWS || [], U = window.ECPO_UPDATES || [], T = window.ECPO_TOPICS || [];
+  fill("topics-all", topics(T));
   if (U.length) fill("status", "Last update of the live system: <strong>" + day(U[0].date) + "</strong>");
   fill("news-latest", news(N.slice(0, 3)));
   fill("news-all", news(N));

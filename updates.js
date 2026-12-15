@@ -10,7 +10,10 @@
 //     link: "my-topic.html",
 //     items: [ ["Public site", "..."] ]},
 window.ECPO_UPDATES = [
-  { date: "2026-12-14", items: [
+  { date: "2026-12-14",
+    note: "Where full texts come from and which periodicals have them.",
+    link: "full-text.html",
+    items: [
     ["Public site", "<strong>MAJOR:</strong> Full texts and translations are now shown where available; machine translations are marked as such."],
     ["Public site", "Information on citing ECPO and on licences added to the About page."]
   ]},
