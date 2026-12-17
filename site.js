@@ -3,7 +3,7 @@
   var DB = "https://ecpo.cats.uni-heidelberg.de/ecpo/";
   var page = document.body.getAttribute("data-page");
   var menu = [["home", "index.html", "Home"], ["news", "news.html", "News"],
-              ["updates", "updates.html", "Updates"], ["topics", "topics.html", "Topics"],
+              ["topics", "topics.html", "Topics"],
               ["db", DB, "Database"]];
 
   document.getElementById("header").innerHTML =
@@ -38,18 +38,38 @@
     return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
   function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
-  function news(list) {
-    return list.map(function (n) {
-      return '<article class="entry"><p class="date">' + day(n.date) + '</p><h2>' + n.title + '</h2><p>' + n.text + '</p></article>';
+  var CATS = ["Content", "Features", "Editing", "Maintenance", "Project"];
+  function tag(c) { return '<span class="tag' + (c === "Maintenance" ? ' maint' : '') + '">' + c + '</span>'; }
+  // one feed: announcements (news.js) and bundled updates (updates.js), newest first
+  function feed(list) {
+    return list.map(function (e) {
+      if (e.items) {
+        var note = e.note ? '<p class="note">' + e.note + (e.link ? ' <a href="' + e.link + '">More information</a>' : '') + '</p>' : '';
+        return '<article class="entry" data-cats="' + e.items.map(function (i) { return i[0]; }).join(' ') + '"><p class="date">' + day(e.date) + '</p><h2>Updates</h2>' + note +
+          '<ul class="changes">' + e.items.map(function (i) { return '<li>' + tag(i[0]) + '<span>' + i[1] + '</span></li>'; }).join('') + '</ul></article>';
+      }
+      return '<article class="entry" data-cats="' + e.cat + '"><p class="date">' + day(e.date) + '</p><h2>' + e.title + '</h2><p>' + tag(e.cat) + ' ' + e.text + '</p></article>';
     }).join('');
   }
-  function updates(list) {
-    return list.map(function (u) {
-      var note = u.note ? '<p class="note">' + u.note + (u.link ? ' <a href="' + u.link + '">More information</a>' : '') + '</p>' : '';
-      return '<article class="entry"><h2>' + day(u.date) + '</h2>' + note + '<ul class="changes">' + u.items.map(function (i) {
-        return '<li><span class="tag' + (i[0] === "Security" ? ' sec' : '') + '">' + i[0] + '</span><span>' + i[1] + '</span></li>';
-      }).join('') + '</ul></article>';
+  function filters() {
+    var box = document.getElementById("filters"), all = document.getElementById("news-all");
+    if (!box || !all) return;
+    box.innerHTML = ["All"].concat(CATS).map(function (c, k) {
+      return '<button type="button" class="filter' + (k ? '' : ' on') + '" data-cat="' + c + '">' + c + '</button>';
     }).join('');
+    box.addEventListener("click", function (ev) {
+      var c = ev.target.getAttribute("data-cat");
+      if (!c) return;
+      Array.prototype.forEach.call(box.children, function (b) { b.classList.toggle("on", b === ev.target); });
+      Array.prototype.forEach.call(all.children, function (a) {
+        var has = c === "All" || (" " + a.getAttribute("data-cats") + " ").indexOf(" " + c + " ") >= 0;
+        a.style.display = has ? "" : "none";
+        // inside a bundle, hide the lines of other categories
+        Array.prototype.forEach.call(a.querySelectorAll("li"), function (li) {
+          li.style.display = c === "All" || li.firstChild.textContent === c ? "" : "none";
+        });
+      });
+    });
   }
 
   function topics(list) {
@@ -59,10 +79,10 @@
   }
 
   var N = window.ECPO_NEWS || [], U = window.ECPO_UPDATES || [], T = window.ECPO_TOPICS || [];
+  var ALL = N.concat(U).sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; });
   fill("topics-all", topics(T));
   if (U.length) fill("status", "Last update of the live system: <strong>" + day(U[0].date) + "</strong>");
-  fill("news-latest", news(N.slice(0, 3)));
-  fill("news-all", news(N));
-  fill("updates-latest", updates(U.slice(0, 2)));
-  fill("updates-all", updates(U));
+  fill("news-latest", feed(ALL.slice(0, 4)));
+  fill("news-all", feed(ALL));
+  filters();
 })();
