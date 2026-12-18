@@ -26,10 +26,10 @@
 <strong>Does the text already exist?</strong> Check repositories like Kanripo, CBETA, ctext, CrossAsia, cf. <a href="assets/ocr/ocr-references-and-links.pdf#page=2">References and links, section 6</a> (PDF)</p>. 
 <p>If not, try these approaches / tools / platforms:</p>
 <ul class="plain">
-<li><strong>Modern print:</strong> ABBYY FineReader; PDF24, OCR4all</li>
-<li><strong>Woodblock print:</strong> ASCDC platform (Taiwan) or 古籍酷 (PRC)</li>
+<li><strong>Modern print:</strong> <a href="https://pdf.abbyy.com/">ABBYY FineReader</a>; <a href="https://tools.pdf24.org/en/ocr-pdf">PDF24</a>, <a href="https://www.ocr4all.org/">OCR4all</a></li>
+<li><strong>Woodblock print:</strong> <a href="https://ocr.ascdc.tw/">ASCDC platform</a> (Taiwan) or <a href="https://ocr.gj.cool/">古籍酷</a> (PRC)</li>
 <li><strong>Newspaper, vertical:</strong> a language model on single article crops, with the image alongside; larger amounts need layout recognition</li>
-<li><strong>Handwriting:</strong> Transkribus or eScriptorium, usually with your own model</li>
+<li><strong>Handwriting:</strong> <a href="https://www.transkribus.org/">Transkribus</a> or <a href="https://escriptorium.inria.fr/">eScriptorium</a>, usually with your own model</li>
 <li><strong>Cursive, seal script, oracle bones:</strong> type it up or use existing editions</li>
 </ul>
 </article>
@@ -68,8 +68,8 @@
 <table class="status">
 <thead><tr><th>CER</th><th>Measured on</th></tr></thead>
 <tbody>
-<tr><td>0.92%</td><td>AnandaSky, Buddhist prints: ready-made line images, normalised reference</td></tr>
-<tr><td>5.86%</td><td>AnandaSky, fine-tuned, EvaHan 2026, print: prescribed test data</td></tr>
+<tr><td>0.92%</td><td><a href="https://huggingface.co/badianeai/AnandaSky">AnandaSky</a>, Buddhist prints: ready-made line images, normalised reference</td></tr>
+<tr><td>5.86%</td><td><a href="https://huggingface.co/badianeai/AnandaSky">AnandaSky</a>, fine-tuned, <a href="https://aclanthology.org/2026.lt4hala-1.23/">EvaHan 2026</a>, print: prescribed test data</td></tr>
 <tr><td>15.8%</td><td>Not adapted, <em>Jing bao</em> 1939: ignoring punctuation and variants</td></tr>
 <tr><td>24.4%</td><td>The same output, counted literally</td></tr>
 </tbody></table>
@@ -78,8 +78,15 @@
 
 <article class="entry">
 <h1>A small test with simple tools</h1>
-<p>The numbers come from small sample tests run with Claude, which also tested itself, on pages of the <em>Jing bao</em> in ECPO (for example <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=20&amp;ispage=1">no. 3795 of 21 April 1939</a> and <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=21&amp;ispage=1">no. 3796</a>), whose ground truth is available, and on an English newspaper of 1836.</p>
-<p><strong>The example from the session</strong> (<a href="assets/ocr/ocr-exercise-handout.pdf">handout</a>, PDF): <em>Jing bao</em> no. 3795, 21 April 1939, p. 2, read by Claude (Opus 5.5, 9 November 2026). Compare the output with the page, column by column from right to left: where do they differ, and is it an error?</p>
+<p>The numbers come from small sample tests run with Claude, which also tested itself. Material consisted of pages from 
+  <ul>
+    <li><em>Jing bao</em> in ECPO (for example <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=20&amp;ispage=1">no. 3795 of 21 April 1939</a> and <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=21&amp;ispage=1">no. 3796</a>), whose ground truth is available</li>
+    <li>on an English magazine of 1836 (<em>The Canton Press</em>, <a href="https://archive.org/details/canton-press-1">vol. 1 at the Internet Archive</a>)</li>
+  </ul></p>
+<p>The examples, eight article crops, a double page of the <em>Jing bao</em> and a page of <em>The Canton Press</em>, are collected in the <a href="assets/ocr/ocr-test-material.pdf">test material</a> (PDF), with the readings, the differences and the error rates, so that you can try your own tools on them.</p>
+<p>If you want to try comparing oscan and text output (<a href="assets/ocr/ocr-exercise-handout.pdf">example from the session</a>, PDF): <br/>
+  <em>Jing bao</em> no. 3795, 21 April 1939, p. 2, read by Claude (Opus 5.5, 9 November 2026). </p>
+  <p>Compare the output with the page, column by column from right to left: where do they differ, and is it an error?</p>
 <figure class="fig">
 <div class="colimg"><div class="colnums" aria-hidden="true"><span style="left:3.5%">20</span><span style="left:8.4%">19</span><span style="left:13.3%">18</span><span style="left:18.2%">17</span><span style="left:23.1%">16</span><span style="left:28.0%">15</span><span style="left:32.9%">14</span><span style="left:37.7%">13</span><span style="left:42.6%">12</span><span style="left:47.5%">11</span><span style="left:52.4%">10</span><span style="left:57.3%">9</span><span style="left:62.2%">8</span><span style="left:67.1%">7</span><span style="left:72.0%">6</span><span style="left:76.9%">5</span><span style="left:81.8%">4</span><span style="left:86.7%">3</span><span style="left:91.6%">2</span><span style="left:96.5%">1</span></div>
 <div class="imgwrap"><img src="assets/ocr/jb3795-p2-crop.png" alt="Detail of the Jing bao, 21 April 1939, p. 2: twenty vertical columns of a court report in print" width="1292" height="450"><span class="hlbox" data-key="k1" style="left:50.21%;top:27.11%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k2" style="left:45.32%;top:16.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k3" style="left:25.74%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k4" style="left:25.74%;top:80.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k5" style="left:15.94%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k6" style="left:6.15%;top:80.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k7" style="left:35.53%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k8" style="left:15.94%;top:69.78%;width:4.49%;height:10.67%"></span></div></div>
@@ -102,31 +109,33 @@
 <tr data-key="k8" tabindex="0"><td>17</td><td>觧</td><td>解</td><td>variant, by rule</td><td>Same kind. The scan is small and blurred here, so the reading 觧 is not certain.</td></tr>
 <tr data-key="k6" tabindex="0"><td>19</td><td>姜</td><td>婁</td><td>yes (name)</td><td>The judge gets a different name. Can only be checked on the image.</td></tr>
 </tbody></table>
-<p>141 characters without punctuation. Compared with the ECPO ground truth there are 6 differences (4.3% CER), because the ground truth has the normal form for 緫 and 解; compared with the printed page there are 8 (5.7%). Without the four variant forms 4 differences remain (2.8%). Punctuation: no differences. The differences were found by Claude on enlarged columns; a second person has not checked them.</p>
+<p>141 characters with only 、 <em>dun hao</em>. Compared with the ECPO ground truth there are 6 differences (4.3% CER), because the ground truth has the normal form for 緫 and 解; compared with the printed page there are 8 (5.7%). Without the four variant forms 4 differences remain (2.8%). Punctuation: no differences. The differences were automatically found by Claude on enlarged columns; no double-checking.</p>
 </details>
+<p>Output summarised:</p>
 <ul class="plain">
-<li>Windows text recognition read the English print of 1836, enlarged twofold, at 9–14% CER depending on the measure; about a quarter of the words were still missing. On the vertical <em>Jing bao</em> it failed even on cropped articles (about 95%).</li>
-<li>Language models read eight random article crops well: Claude at 2.7% CER, a small Gemini model at 4.4%, though it output the columns the wrong way round in one further block. Plausible things appear that are not there (華中 → 滬中).</li>
-<li>Neither managed the whole page: reduced in size, Claude read only about 8% of the text; at high resolution Gemini produced the full amount, but almost only wrong and invented text.</li>
+<li>English print of 1836: Windows text recognition reads the material, enlarged twofold, at 9–14% CER depending on the measure; about a quarter of the words were still missing. On the vertical <em>Jing bao</em> it failed even on cropped articles (about 95%).</li>
+<li>Eight random article crops were read  well byLanguage models: Claude at 2.7% CER, a small Gemini model at 4.4%, though it output the columns the wrong way round in one further block. Plausible things appear that are not there (華中 → 滬中).</li>
+<li>Wwhole pages: no model managed: reduced in size, Claude read only about 8% of the text; at high resolution Gemini produced the full amount, but almost only wrong and invented text.</li>
 </ul>
-<p>So enter articles one at a time and always check against the image.</p>
+<p>Conclusion: Process individual articles and always check the outcome against the original image.</p>
 </article>
 
 <article class="entry">
-<h2>Ground truth: when and why?</h2>
-<p>Ground truth is the verified reference text. It serves for <strong>measuring</strong> and for <strong>training</strong>, each with separate data. Nobody needs it in everyday use. ECPO has such a text for the <em>Jing bao</em>, see <a href="full-text.html">Full texts in ECPO</a>.</p>
+<h1>Ground truth: when and why?</h1>
+<p>Ground truth is the verified reference text. It mainly serves for <strong>measuring</strong> and for <strong>training</strong>, each with separate data. On e does not need it in everyday use. ECPO has such a text for three full months of <em>Jing bao</em>, see <a href="full-text.html">Full texts in ECPO</a>.</p>
+<p>If you want to learn about the quality of your own recognition you can create a small sample with corrected text. Only if you want to use the data for your research and train your own models, you need to provide larger ground truth, because your arguments will rely on the text quality: </p>
 <table class="status">
-<thead><tr><th></th><th>Measuring: do I need to know the error rate?</th><th>Training: is an existing model good enough?</th></tr></thead>
+<thead><tr><th></th><th>Measuring: Do I need to know the error rate?</th><th>Training: Is an existing model good enough?</th></tr></thead>
 <tbody>
 <tr><td><strong>Everyday use</strong></td><td>No, a look at the image is enough</td><td>No ground truth of your own, try another tool if needed</td></tr>
 <tr><td><strong>Own research</strong></td><td>For finding often not, but then missed hits go unnoticed; for counting yes: a small sample</td><td>Only if the sample shows it is not good enough</td></tr>
 <tr><td><strong>Project</strong></td><td>Yes, systematically</td><td>Depends on material and goal</td></tr>
 </tbody></table>
-<p><strong>Rules are research decisions:</strong> After 爲 → 為, a search finds the passage only if it also looks for 為; in a diplomatic edition it is an error. 云 → 雲 changes the meaning: “it is said” becomes “cloud”.</p>
+<p>The evaluation of your ground truth will be based on rules - do you write everything as in the original, do you normalise individual characters? Document all conventions you apply. Remember: Your <strong>rules are research decisions:</strong> After 爲 → 為, a search finds the passage only if it also looks for 為; in a diplomatic edition it is an error. 云 → 雲 changes the meaning: “it is said” becomes “cloud”.</p>
 </article>
 
 <article class="entry">
-<h2>What you need to prepare</h2>
+<h1>What you need to prepare</h1>
 <p><strong>a) For your own research</strong></p>
 <ul class="plain">
 <li>Clarify the purpose: find, read, count or edit?</li>
@@ -140,7 +149,7 @@
 </ul>
 <p style="margin-top:14px"><strong>b) For a sustainable project</strong>, in addition</p>
 <ul class="plain">
-<li><strong>Scans:</strong> at least 300 ppi if the smallest character is 1.5 mm or larger, 400 ppi from 1.0 mm (DFG 2022); test dense script yourself. Keep unedited <strong>masters</strong>: the OCR will be run again</li>
+<li><strong>Scans:</strong> at least 300 ppi if the smallest character is 1.5 mm or larger, 400 ppi from 1.0 mm (<a href="https://doi.org/10.5281/zenodo.7561148">DFG 2022</a>); test dense script yourself. Keep unedited <strong>masters</strong>: the OCR will be run again</li>
 <li>Document <strong>provenance</strong>: original or microfilm, stable identifiers</li>
 <li><strong>Formats:</strong> UTF-8, ALTO or PAGE with coordinates, TEI for structure</li>
 <li>Document <strong>ground truth and models</strong> with rules, training data, version and licence</li>
@@ -152,18 +161,18 @@
 </article>
 
 <article class="entry">
-<h2>Warning signs</h2>
+<h1>Warning signs</h1>
 <ul class="plain">
-<li><strong>No hit does not mean “not there”.</strong> At 15.8% CER, a three-character name is, purely by calculation, error-free in only about 60% of cases (assuming independent errors; an illustration, not a measurement); an exact search misses the rest.</li>
-<li><strong>Fluent text is not necessarily correct text.</strong> Language models fill in, modernise and invent.</li>
-<li><strong>A single percentage without its conditions says little.</strong> Ground truth can have errors and gaps too: in a benchmark for old prints, one page lacks two columns and a sequence of 15 characters; on a table of contents, a correct reading would get over 80% CER. Two defensible reading orders of the same page already differ by 69%. (These checks rest on a reading of the image by Claude; individual characters have not been checked by a person.)</li>
-<li><strong>全文 does not always mean full text:</strong> check whether text really exists, how it was made and whether you may use it.</li>
+<li><strong>"No hit" does not mean “not there”.</strong> <br/>At 15.8% CER, a three-character name is, purely by calculation, error-free in only about 60% of cases (assuming independent errors; an illustration, not a measurement); an exact search misses the rest.</li>
+<li><strong>Fluent text is not necessarily correct text.</strong> <br/>Language models tend to fill in, modernise and invent.</li>
+<li><strong>A single percentage without its conditions says little.</strong> <br/>Ground truth can have errors and gaps too. Examples: in a benchmark for old prints, one page lacks two columns and a sequence of 15 characters; on a table of contents, a correct reading would get over 80% CER. Two defensible reading orders of the same page already differ by 69%. (Estimations by Claude)</li>
+<li><strong>全文 does not always mean full text:</strong> <br/>Check whether full text really exists, how it was made and whether you may use it.</li>
 </ul>
 </article>
 
 <article class="entry">
 <h2>And then?</h2>
-<p>What you need besides text depends on the goal. Stylometry needs secure attributions and consistent normalisation, network analysis needs articles or other units, named entity recognition and a definition of “relation”, topic modelling needs segments. Do structured data already exist, such as CBDB? Then OCR may not be the best route at all. What works with images, coordinates, character strings and tables mostly transfers; be careful with anything that presupposes spaces, dictionaries, stop words or modern language models.</p>
+<p>What you need besides text depends on the goal. Stylometry needs secure attributions and consistent normalisation, network analysis needs articles or other units, named entity recognition and a definition of “relation”, topic modelling needs segments. Do structured data already exist, such as <a href="https://cbdb.fas.harvard.edu/">CBDB</a>? Then OCR may not be the best route at all. What works with images, coordinates, character strings and tables mostly transfers; be careful with anything that presupposes spaces, dictionaries, stop words or modern language models.</p>
 </article>
 
 <article class="entry" id="cite">
@@ -185,7 +194,7 @@
 
 <article class="entry">
 <h2>Further reading</h2>
-<p>Sturgeon 2018 · Arnold, Paterson, Xie 2023 · Wang, Yu 2026 · Bao Weimin 包伟民, “数字人文及其对历史学的新挑战”, 《史学月刊》 2018 · Xie Jia 谢佳, Ye Shumin 叶淑敏, “民国报纸文本基准真值制作的挑战与思考——以《晶报》为例”, 《数字人文研究》 2023, no. 4 · DFG Practical Guidelines on Digitisation 2022, section 3.4 (<a href="https://doi.org/10.5281/zenodo.7561148">English version</a>) · DARIAH-Campus: <em>Automatic Text Recognition Made Easy</em></p>
+<p><a href="https://dsturgeon.net/papers/large-scale-chinese-ocr.pdf">Sturgeon 2018</a> · <a href="https://doi.org/10.1007/s42803-022-00055-6">Arnold, Paterson, Xie 2023</a> · <a href="https://library.hkust.edu.hk/news-events/news/cognitive-gap-archive-benchmarking-multimodal-llms-1940s-chinese-newspapers">Wang, Yu 2026</a> · Bao Weimin 包伟民, “<a href="https://modernchina.org/article/9410.html">数字人文及其对历史学的新挑战</a>”, 《史学月刊》 2018 · Xie Jia 谢佳, Ye Shumin 叶淑敏, “<a href="https://zsyyb.cn/abs/202405.00478">民国报纸文本基准真值制作的挑战与思考——以《晶报》为例</a>”, 《数字人文研究》 2023, no. 4 · DFG Practical Guidelines on Digitisation 2022, section 3.4 (<a href="https://doi.org/10.5281/zenodo.7561148">English version</a>) · DARIAH-Campus: <a href="https://campus.dariah.eu/curriculum/automatic-text-recognition-made-easy"><em>Automatic Text Recognition Made Easy</em></a></p>
 </article>
 
 <p class="more"><a href="topics.html">Back to the topics</a></p>
