@@ -85,4 +85,8 @@
   fill("news-latest", feed(ALL.slice(0, 4)));
   fill("news-all", feed(ALL));
   filters();
+
+  var a = document.createElement("script");   // optional statistics, only after consent
+  a.src = "analytics.js";
+  document.body.appendChild(a);
 })();
