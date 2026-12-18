@@ -64,7 +64,7 @@ table.status th { font-weight: normal; color: #c9c7c2; font-size: .85rem; }
   .partners .row { justify-content: center; }
 }
 @media (max-width: 360px) { nav a { width: 66px; font-size: .75rem; } }
-@media print { #header, #footer { display: none; } body { background: #fff; color: #000; } }
+@media print { #header, #footer, #consent { display: none; } body { background: #fff; color: #000; } }
 
 figure.fig { margin: 14px 0 4px; }
 figure.fig img { max-width: 100%; height: auto; display: block; }

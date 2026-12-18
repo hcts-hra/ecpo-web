@@ -18,8 +18,9 @@
 <li>Only a few tools were tested by us: AnandaSky on the <em>Jing bao</em>, and in small samples Windows text recognition, Tesseract, Gemini, Claude and the Internet Archive text (see the main page). Everything else was read on the project pages, in papers or in third-party reports in November 2026. We did <strong>not</strong> test the Chinese services listed below ourselves.</li>
 <li>Percentages given by the makers of a tool cannot be compared with each other: material, rules and measures differ.</li>
 <li>Tools, prices, licences and access change quickly. Check before you rely on an entry. Status: 18 December 2026.</li>
-<li>The search was mostly in English; much is being developed in China that we may not have found. Specialist databases such as CNKI were not searched.</li>
+<li>The search was mostly in English; much is being developed in China that we may not have found. Specialist databases such as CNKI (China National Knowledge Infrastructure) were not searched.</li>
 </ul>
+<p>“OCR” (optical character recognition) is used here loosely for automatic text recognition; the main page explains the difference between OCR, HTR (handwritten text recognition) and ATR (automatic text recognition).</p>
 </article>
 
 <article class="entry">
@@ -46,22 +47,22 @@
 <table class="status">
 <thead><tr><th>Tool</th><th>Built for</th><th>For Chinese</th><th>Access, licence</th></tr></thead>
 <tbody>
-<tr><td><a href="https://www.transkribus.org/">Transkribus</a></td><td>Historical handwriting and print, European focus</td><td>A <a href="https://www.transkribus.org/models/test-model-chinese">“Test model Chinese”</a> exists (PyLaia, 2023; 7.5% CER on its own validation set, 374 training pages), meant as a base model for your own models. The model list could be read only in part, so further CJK models are possible. Vertical text not checked.</td><td>Commercial (READ-COOP); free credits each month</td></tr>
+<tr><td><a href="https://www.transkribus.org/">Transkribus</a></td><td>Historical handwriting and print, European focus</td><td>A <a href="https://www.transkribus.org/models/test-model-chinese">“Test model Chinese”</a> exists (PyLaia, 2023; 7.5% CER (character error rate) on its own validation set, 374 training pages), meant as a base model for your own models. The model list could be read only in part, so further CJK models are possible. Vertical text not checked.</td><td>Commercial (READ-COOP); free credits each month</td></tr>
 <tr><td><a href="https://escriptorium.inria.fr/">eScriptorium</a> with <a href="https://kraken.re/">Kraken</a></td><td>Manuscripts, many scripts and directions</td><td>A workshop example with a Chinese scroll exists; a library report nevertheless names problems with vertical text. No ready-made models.</td><td>Open; you need your own instance</td></tr>
 <tr><td><a href="https://www.ocr4all.org/">OCR4all</a></td><td>Early prints, for non-specialists</td><td>Not checked</td><td>Open, Docker</td></tr>
 <tr><td><a href="https://ocr-d.de/en/workflows">OCR-D</a></td><td>German-language prints, 16th–19th c., mass digitisation</td><td>Models and tests are shaped by Latin script; individual components are usable; demanding to run</td><td>Open, for libraries</td></tr>
 <tr><td><a href="https://github.com/qurator-spk/eynollah">Eynollah</a></td><td>Layout of historical documents, including newspapers</td><td>Best with your own ground truth and PaddleOCR (Arnold, Le, Kempf 2026)</td><td>Open</td></tr>
 <tr><td><a href="https://github.com/tesseract-ocr/tessdata_best">Tesseract</a></td><td>General print</td><td>Models <code>chi_tra</code>, <code>chi_sim</code>, <code>chi_tra_vert</code>, <code>chi_sim_vert</code>. On the <em>Jing bao</em> 47.85% CER on given text blocks as a baseline (Henke, Arnold 2022). Tested</td><td>Apache 2.0</td></tr>
 <tr><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a></td><td>Modern documents, Chinese as a core language</td><td>Probably the best open first choice for modern print; PP-OCRv5 reportedly also handles old texts and traditional characters. Vertical text not confirmed for the latest version</td><td>Apache 2.0</td></tr>
-<tr><td><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL">PaddleOCR-VL</a>, MinerU, DeepSeek-OCR</td><td>Documents with layout in one model</td><td>For vertical Japanese PaddleOCR-VL did better than DeepSeek-OCR (Sasagawa et al.). Not checked on newspapers</td><td>Check the licence in each case</td></tr>
+<tr><td><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL">PaddleOCR-VL</a>, <a href="https://github.com/opendatalab/MinerU">MinerU</a>, <a href="https://github.com/deepseek-ai/DeepSeek-OCR">DeepSeek-OCR</a></td><td>Documents with layout in one model</td><td>For vertical Japanese PaddleOCR-VL did better than DeepSeek-OCR (Sasagawa et al.). Not checked on newspapers</td><td>Check the licence in each case</td></tr>
 <tr><td><a href="https://pdf.abbyy.com/">ABBYY FineReader</a></td><td>Office PDFs, libraries</td><td>Supports Chinese and vertical text, but according to the vendor's help for Mac vertical text often only after manual correction. Not meant for old scripts</td><td>Commercial</td></tr>
-<tr><td>Adobe Acrobat</td><td>Searchable PDFs</td><td>Quick sample only; no official statement on vertical text found</td><td>Commercial</td></tr>
-<tr><td><a href="https://huggingface.co/badianeai/AnandaSky">AnandaSky</a></td><td>Sinographic lines, 8th–20th c., China and Korea, including handwriting</td><td>15.8% or 24.4% CER on the <em>Jing bao</em>, depending on how the result is counted (see the main page). Tested</td><td>CC BY-NC 4.0; GPU needed</td></tr>
+<tr><td><a href="https://www.adobe.com/acrobat.html">Adobe Acrobat</a></td><td>Searchable PDFs</td><td>Quick sample only; no official statement on vertical text found</td><td>Commercial</td></tr>
+<tr><td><a href="https://huggingface.co/badianeai/AnandaSky">AnandaSky</a></td><td>Sinographic lines, 8th–20th c., China and Korea, including handwriting</td><td>15.8% or 24.4% CER on the <em>Jing bao</em>, depending on how the result is counted (see the main page). Tested</td><td>CC BY-NC 4.0; GPU (graphics processing unit) needed</td></tr>
 <tr><td><a href="https://github.com/colibrisson/CHAT_models">CHAT models</a> for Kraken</td><td>Premodern prints and manuscripts, 10th–20th c.</td><td>Open models for eScriptorium or Kraken; segmentation and recognition. “Over 99%” is self-reported without a CER; expects binarised images</td><td>CC BY-NC 4.0</td></tr>
 <tr><td><a href="https://github.com/stanford-oval/Churro">CHURRO</a></td><td>Historical documents, many languages</td><td>Chinese print only from the <em>Jing bao</em></td><td>Open weights</td></tr>
-<tr><td><a href="https://github.com/ndl-lab/ndlkotenocr-lite">NDL Kotenseki OCR-Lite</a>, <a href="https://github.com/ndl-lab/ndlocr-lite">NDLOCR-Lite</a></td><td>Japanese early prints (also 漢籍) and Japanese books and journals</td><td>According to the README also 漢籍; not checked on Chinese prints</td><td>CC BY 4.0; no GPU needed</td></tr>
-<tr><td><a href="https://ctext.org/">ctext</a></td><td>Premodern texts on the platform</td><td>About 25 million pages with OCR; own images only via IIIF</td><td>Reading free; API by subscription</td></tr>
-<tr><td>Gemini, Claude, GPT</td><td>General</td><td>Almost anything, including correction and structure. Error types in Wang and Yu 2026; small samples on the main page. Data protection, costs, no coordinates. Partly tested</td><td>Commercial</td></tr>
+<tr><td><a href="https://github.com/ndl-lab/ndlkotenocr-lite">NDL Kotenseki OCR-Lite</a>, <a href="https://github.com/ndl-lab/ndlocr-lite">NDLOCR-Lite</a></td><td>Early prints (also 漢籍), books and journals from the National Diet Library (NDL) of Japan</td><td>According to the README also 漢籍; not checked on Chinese prints</td><td>CC BY 4.0; no GPU needed</td></tr>
+<tr><td><a href="https://ctext.org/">ctext</a></td><td>Premodern texts on the platform</td><td>About 25 million pages with OCR; own images only via <a href="https://iiif.io/">IIIF (International Image Interoperability Framework)</a></td><td>Reading free; API (application programming interface) by subscription</td></tr>
+<tr><td><a href="https://gemini.google.com/">Gemini</a>, <a href="https://claude.ai/">Claude</a>, <a href="https://chatgpt.com/">GPT</a></td><td>General</td><td>Almost anything, including correction and structure. Error types in Wang and Yu 2026; small samples on the main page. Data protection, costs, no coordinates. Partly tested</td><td>Commercial</td></tr>
 </tbody></table>
 </div>
 
@@ -70,12 +71,12 @@
 <table class="status">
 <thead><tr><th>Step</th><th>Tools</th><th>Note</th></tr></thead>
 <tbody>
-<tr><td>Preprocessing</td><td>ScanTailor, OpenCV, OCR-D processors</td><td>Largely independent of the script</td></tr>
-<tr><td>Layout</td><td>Eynollah, dhSegment, LAREX, PP-StructureV3</td><td>Retrain the models</td></tr>
+<tr><td>Preprocessing</td><td><a href="https://github.com/scantailor/scantailor">ScanTailor</a>, <a href="https://opencv.org/">OpenCV</a>, OCR-D processors</td><td>Largely independent of the script</td></tr>
+<tr><td>Layout</td><td>Eynollah, <a href="https://github.com/dhlab-epfl/dhSegment">dhSegment</a>, <a href="https://github.com/OCR4all/LAREX">LAREX</a>, PP-StructureV3</td><td>Retrain the models</td></tr>
 <tr><td>Finding characters in CJK</td><td>HRCenterNet (Henke, Arnold 2022)</td><td>Used for Chinese material including irregular grids; the recognition itself was done by a GoogLeNet</td></tr>
 <tr><td>Evaluation</td><td>OCR-D evaluators, own scripts</td><td>Tools can give different values for the same output (Neudecker et al. 2021)</td></tr>
-<tr><td>Creating ground truth</td><td>Transkribus, eScriptorium, PAGE editors, Label Studio</td><td>Check vertical text</td></tr>
-<tr><td>Images</td><td>IIIF, Mirador</td><td>Used for annotation by Yang and Xu 2020</td></tr>
+<tr><td>Creating ground truth</td><td>Transkribus, eScriptorium, PAGE editors, <a href="https://labelstud.io/">Label Studio</a></td><td>Check vertical text</td></tr>
+<tr><td>Images</td><td>IIIF, <a href="https://projectmirador.org/">Mirador</a></td><td>Used for annotation by Yang and Xu 2020</td></tr>
 </tbody></table>
 </div>
 </article>
@@ -87,7 +88,7 @@
 <table class="status">
 <thead><tr><th>Service</th><th>Operator</th><th>Access and limits (as reported)</th><th>Documented features</th></tr></thead>
 <tbody>
-<tr><td><a href="https://ocr.ascdc.tw/">ASCDC platform</a> (中研院文字辨識與校對平台)</td><td>Academia Sinica, Center for Digital Cultures</td><td>Trial without an account: one image, max. 10 MB, result retrievable only on the same day. With an account (approval needed; see the <a href="https://ocr.ascdc.tw/faq.php">FAQ</a>): academic addresses 30 pages a day. Export as text and PDF</td><td>Vertical, horizontal or automatic; four reading orders; boxes per character; uncertain characters marked; joint correction with versions; entry of rare characters via a structure database. A CUHK library project reported problems with overlapping boxes and column counts</td></tr>
+<tr><td><a href="https://ocr.ascdc.tw/">ASCDC (Academia Sinica Center for Digital Cultures) platform</a> (中研院文字辨識與校對平台)</td><td>Academia Sinica, Center for Digital Cultures</td><td>Trial without an account: one image, max. 10 MB, result retrievable only on the same day. With an account (approval needed; see the <a href="https://ocr.ascdc.tw/faq.php">FAQ</a>): academic addresses 30 pages a day. Export as text and PDF</td><td>Vertical, horizontal or automatic; four reading orders; boxes per character; uncertain characters marked; joint correction with versions; entry of rare characters via a structure database. A CUHK (Chinese University of Hong Kong) library project reported problems with overlapping boxes and column counts</td></tr>
 <tr><td><a href="https://ocr.gj.cool/">古籍酷</a></td><td>北京籍智达数字科技</td><td>Free according to a CUHK guide; quick test; API. Limits not stated on the start page</td><td>Two-layer PDF, punctuation, translation; CUHK reports good separation of double-line commentary (雙行夾注). The “about 99%” figure is self-reported</td></tr>
 <tr><td><a href="https://www.kandianguji.com/">看典古籍</a></td><td>No company named on the page</td><td>Free monthly quota; paid plans; registration by mobile number or WeChat</td><td>PDF and image recognition, correction, traditional–simplified conversion, API. No privacy policy found on the start page</td></tr>
 <tr><td><a href="https://www.shidianguji.com/">识典古籍</a></td><td>Peking University and ByteDance</td><td>Free according to press reports</td><td>Mainly a reading and search platform; open recognition of your own images not confirmed</td></tr>
@@ -112,32 +113,32 @@
 <tr><td><strong>Handwriting, regular script</strong></td><td>AnandaSky</td><td>Own model in eScriptorium or Transkribus</td><td>Your own ground truth</td></tr>
 <tr><td><strong>Cursive (caoshu)</strong></td><td>Type it, follow the research</td><td>CalliReader, language model as a reading aid</td><td>Reading skills</td></tr>
 <tr><td><strong>Seal script, oracle bones, rubbings</strong></td><td>Type it, use existing editions</td><td>Specialised research</td><td>Expertise</td></tr>
-<tr><td><strong>Japanese (contrast)</strong></td><td>NDLOCR-Lite, NDL Kotenseki OCR</td><td>Minna de Honkoku OCR, miwo</td><td>–</td></tr>
+<tr><td><strong>Japanese (contrast)</strong></td><td>NDLOCR-Lite, NDL Kotenseki OCR</td><td><a href="https://honkoku.org/">Minna de Honkoku</a> OCR, miwo</td><td>–</td></tr>
 </tbody></table>
 </div>
 </article>
 
 <article class="entry">
 <h2>Once you have text</h2>
-<p>“Classical” and “modern” say what a tool was built for; almost nothing is specific to the Republican period. A model trained on late 20th-century Chinese is hard to apply to the late Qing, and one trained on 7th-century sutras not to pre-Han texts (Vierthaler 2026). For getting started he names ctext Text Tools, MARKUS and the CKIP demos, which run largely in the browser.</p>
+<p>“Classical” and “modern” say what a tool was built for; almost nothing is specific to the Republican period. A model trained on late 20th-century Chinese is hard to apply to the late Qing, and one trained on 7th-century sutras not to pre-Han texts (Vierthaler 2026). For getting started he names ctext Text Tools, MARKUS and the CKIP (Chinese Knowledge and Information Processing) demos, which run largely in the browser.</p>
 <div class="tablewrap">
 <table class="status">
 <thead><tr><th>Task</th><th>Examples</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Standardise characters</td><td><a href="https://github.com/BYVoid/OpenCC">OpenCC</a></td><td>Traditional–simplified conversion is not one to one</td></tr>
-<tr><td>Sentence boundaries, punctuation</td><td>Classical: Jiayan, UD-Kanbun (<code>Danku</code>), retrained GuwenBERT</td><td>Premodern texts are mostly without punctuation</td></tr>
-<tr><td>Word segmentation, part of speech</td><td>Classical: <a href="https://github.com/jiaeyan/Jiayan">Jiayan</a>, <a href="https://github.com/KoichiYasuoka/UD-Kanbun">UD-Kanbun</a>, CKIP Han Transformers. Modern: <a href="https://github.com/ckiplab/ckip-transformers">CKIP Transformers</a>, <a href="https://github.com/hankcs/HanLP">HanLP</a>, jieba, Stanza, spaCy. Language models</td><td>Often there is no single correct solution; values hold only for the training material</td></tr>
+<tr><td>Sentence boundaries, punctuation</td><td>Classical: Jiayan, UD-Kanbun (<code>Danku</code>), retrained <a href="https://github.com/ethan-yt/guwenbert">GuwenBERT</a></td><td>Premodern texts are mostly without punctuation</td></tr>
+<tr><td>Word segmentation, part of speech</td><td>Classical: <a href="https://github.com/jiaeyan/Jiayan">Jiayan</a>, <a href="https://github.com/KoichiYasuoka/UD-Kanbun">UD-Kanbun</a>, <a href="https://github.com/ckiplab/han-transformers">CKIP Han Transformers</a>. Modern: <a href="https://github.com/ckiplab/ckip-transformers">CKIP Transformers</a>, <a href="https://github.com/hankcs/HanLP">HanLP</a>, <a href="https://github.com/fxsjy/jieba">jieba</a>, <a href="https://stanfordnlp.github.io/stanza/">Stanza</a>, <a href="https://spacy.io/">spaCy</a>. Language models</td><td>Often there is no single correct solution; values hold only for the training material</td></tr>
 <tr><td>Syntax</td><td>UD-Kanbun, Stanza (<code>lzh</code>), <a href="https://universaldependencies.org/treebanks/lzh_kyoto/index.html">Kyoto Treebank</a>; HanLP</td><td>Check the version of the training data</td></tr>
-<tr><td>Named entities</td><td>MARKUS; retrained GuwenBERT or GujiRoBERTa; CKIP; Stanza (modern only); HanLP; GLiNER; language models</td><td>For newspapers, ENP-NER reports F1 of only 44–58%</td></tr>
-<tr><td>Linking persons</td><td>MARKUS with CBDB; Wikidata, OpenRefine</td><td>CBDB as the basis</td></tr>
-<tr><td>Annotation with an interface</td><td><a href="https://dh.chinese-empires.eu/markus/">MARKUS</a>, DocuSky; INCEpTION, CATMA, Recogito</td><td>According to a review, MARKUS suits individuals more than teams</td></tr>
-<tr><td>Corpus queries, concordance</td><td>ctext Text Tools, CBETA; CrossAsia Explorer, HistText; AntConc, Voyant</td><td>For the Republican period especially HistText</td></tr>
+<tr><td>Named entities</td><td>MARKUS; retrained GuwenBERT or GujiRoBERTa; CKIP; Stanza (modern only); HanLP; <a href="https://github.com/urchade/GLiNER">GLiNER</a>; language models</td><td>For newspapers, ENP-NER reports F1 of only 44–58%</td></tr>
+<tr><td>Linking persons</td><td>MARKUS with <a href="https://cbdb.fas.harvard.edu/">CBDB (China Biographical Database)</a>; <a href="https://www.wikidata.org/">Wikidata</a>, <a href="https://openrefine.org/">OpenRefine</a></td><td>CBDB as the basis</td></tr>
+<tr><td>Annotation with an interface</td><td><a href="https://dh.chinese-empires.eu/markus/">MARKUS</a>, <a href="https://docusky.org.tw/">DocuSky</a>; <a href="https://inception-project.github.io/">INCEpTION</a>, <a href="https://catma.de/">CATMA</a>, <a href="https://recogito.pelagios.org/">Recogito</a></td><td>According to a review, MARKUS suits individuals more than teams</td></tr>
+<tr><td>Corpus queries, concordance</td><td>ctext Text Tools, CBETA (Chinese Buddhist Electronic Text Association); CrossAsia Explorer, HistText; <a href="https://www.laurenceanthony.net/software/antconc/">AntConc</a>, <a href="https://voyant-tools.org/">Voyant</a></td><td>For the Republican period especially HistText</td></tr>
 <tr><td>Text reuse</td><td>ctext Text Tools, COMPARATIVUS; <a href="https://github.com/dasmiq/passim">passim</a>, BLAST, <a href="https://github.com/lmullen/textreuse">textreuse</a></td><td>passim starts at word boundaries by default; adjust it for Chinese</td></tr>
-<tr><td>Stylometry</td><td><code>stylo</code>, JGAAP; ctext Text Tools</td><td>Use characters as the unit (Orekhov 2024)</td></tr>
-<tr><td>Topic modelling</td><td>BERTopic with GuwenBERT (Bingenheimer et al. 2025); MALLET</td><td>Choose between segmentation and embeddings</td></tr>
-<tr><td>Networks</td><td>Gephi, Palladio, nodegoat, NetworkX; CBDB</td><td>Settle identity of persons first</td></tr>
-<tr><td>Space and time</td><td>QGIS, LoGaRT, CHGIS; Sinocal, PeriodO</td><td>Always place with time</td></tr>
-<tr><td>Language models</td><td>GuwenBERT, GujiRoBERTa, Xunzi; BERT, Qwen, GLM; GPT, Claude</td><td>Check licence and training data</td></tr>
+<tr><td>Stylometry</td><td><a href="https://github.com/computationalstylistics/stylo"><code>stylo</code></a>, <a href="https://github.com/evllabs/JGAAP">JGAAP</a>; ctext Text Tools</td><td>Use characters as the unit (Orekhov 2024)</td></tr>
+<tr><td>Topic modelling</td><td><a href="https://maartengr.github.io/BERTopic/">BERTopic</a> with GuwenBERT (Bingenheimer et al. 2025); <a href="https://mimno.github.io/Mallet/">MALLET</a></td><td>Choose between segmentation and embeddings</td></tr>
+<tr><td>Networks</td><td><a href="https://gephi.org/">Gephi</a>, <a href="https://hdlab.stanford.edu/palladio/">Palladio</a>, <a href="https://nodegoat.net/">nodegoat</a>, <a href="https://networkx.org/">NetworkX</a>; CBDB</td><td>Settle identity of persons first</td></tr>
+<tr><td>Space and time</td><td><a href="https://qgis.org/">QGIS</a>, LoGaRT, CHGIS; Sinocal, <a href="https://perio.do/">PeriodO</a></td><td>Always place with time</td></tr>
+<tr><td>Language models</td><td>GuwenBERT, GujiRoBERTa, <a href="https://github.com/Xunzi-LLM-of-Chinese-classics/XunziALLM">Xunzi</a>; BERT, Qwen, GLM; GPT, Claude</td><td>Check licence and training data</td></tr>
 </tbody></table>
 </div>
 <p><strong>Licences:</strong> CKIP Transformers is GPL-3.0; the HanLP code is Apache 2.0, but its Chinese models are for research and teaching only; UD-Kanbun and Jiayan are MIT. According to its README, Jiayan does not support traditional characters, so convert first.</p>
@@ -151,7 +152,7 @@
 <thead><tr><th>Tool</th><th>Why usable</th><th>What to watch for</th></tr></thead>
 <tbody>
 <tr><td>Eynollah, dhSegment</td><td>Layout can be retrained</td><td>Your own ground truth is needed</td></tr>
-<tr><td>OCR-D, PAGE-XML, ALTO</td><td>Structure, formats, evaluation</td><td>Replace the models; check vertical text</td></tr>
+<tr><td>OCR-D, PAGE-XML (Page Analysis and Ground Truth Elements), ALTO (Analyzed Layout and Text Object)</td><td>Structure, formats, evaluation</td><td>Replace the models; check vertical text</td></tr>
 <tr><td>Kraken, eScriptorium</td><td>Open to any direction, training</td><td>Number of characters, training effort</td></tr>
 <tr><td>Transkribus</td><td>Interface, teamwork</td><td>Costs; test vertical text</td></tr>
 <tr><td>passim, textreuse</td><td>Work with character n-grams</td><td>Switch off word boundaries, adjust parameters</td></tr>
@@ -182,7 +183,7 @@
 <h3 style="font-weight:normal;margin:14px 0 6px">First: what does 全文 mean here?</h3>
 <p>Arnold, Paterson and Xie (2023) show why you have to check:</p>
 <ul class="plain">
-<li><strong>全文 does not always mean full text.</strong> At CNBKSY, databases with 全文 in their name sometimes offer only an author-title index and images; actual text is marked separately as OCR or full text.</li>
+<li><strong>全文 does not always mean full text.</strong> At <a href="https://www.cnbksy.com/">CNBKSY (National Newspaper and Periodical Index)</a>, databases with 全文 in their name sometimes offer only an author-title index and images; actual text is marked separately as OCR or full text.</li>
 <li><strong>Access changes the holdings.</strong> A search for 上海 returned 1.87 million hits via CrossAsia and 7.48 million via a Chinese VPN. Licence packages are not visible to users (as of the study).</li>
 <li><strong>Much cannot be reached from Europe.</strong> Of 49 databases on the Republican period in two survey articles, two were freely accessible and eight had disappeared; the rest were restricted, some requiring a Chinese mobile number (as of the study).</li>
 <li><strong>Edition or OCR?</strong> Lu Yanjun 陆岩军 (《数字人文》 2022, no. 3, <a href="https://www.dhcn.cn/dhjournal/202203/24312.html">dhcn.cn</a>) compares three major databases of old books: 中国基本古籍库 and 鼎秀古籍全文检索平台 (now 文心阁) rest on facsimiles with only provisionally checked OCR, so the text has to be checked against the image; 中华经典古籍库 rests on edited texts and is the most accurate.</li>
@@ -204,11 +205,11 @@
 <table class="status">
 <thead><tr><th>Level</th><th>Meaning</th><th>Examples</th></tr></thead>
 <tbody>
-<tr><td><strong>Open for download</strong></td><td>Corpus as data</td><td>Kanripo, CBETA, CrossAsia n-grams</td></tr>
-<tr><td><strong>Free to read, data restricted</strong></td><td>Reading yes, bulk access no</td><td>ctext</td></tr>
-<tr><td><strong>Searchable, text licensed</strong></td><td>Search open, access via licence</td><td>CrossAsia ITR</td></tr>
-<tr><td><strong>Licensed</strong></td><td>Via the institution</td><td>Scripta Sinica, CNKI, CNBKSY, Shenbao</td></tr>
-<tr><td><strong>Datasets for training and testing</strong></td><td>Small, annotated data</td><td>ECPO, ENP-NER, MTHv2</td></tr>
+<tr><td><strong>Open for download</strong></td><td>Corpus as data</td><td>Kanseki Repository (Kanripo), CBETA, CrossAsia n-grams</td></tr>
+<tr><td><strong>Free to read, data restricted</strong></td><td>Reading yes, bulk access no</td><td>Chinese Text Project (ctext)</td></tr>
+<tr><td><strong>Searchable, text licensed</strong></td><td>Search open, access via licence</td><td>CrossAsia ITR and full-text search</td></tr>
+<tr><td><strong>Licensed</strong></td><td>Via the institution</td><td>Scripta Sinica, CNKI, CNBKSY (全国报刊索引), Shenbao, Green Apple</td></tr>
+<tr><td><strong>Datasets for training and testing</strong></td><td>Small, annotated data</td><td>ECPO, ENP-NER, MTHv2, M5HisDoc, HisDoc1B</td></tr>
 </tbody></table>
 </div>
 
@@ -217,15 +218,15 @@
 <table class="status">
 <thead><tr><th>Resource</th><th>Content</th><th>Access, licence</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/kanripo">Kanseki Repository</a></td><td>Comprehensive premodern collection; 9,355 repositories, one per work</td><td>Free via GitHub; CC BY-SA 4.0 according to the organisation page</td><td>Own text files with version control; several versions possible. Checked</td></tr>
-<tr><td><a href="https://github.com/cbeta-org/xml-p5">CBETA</a></td><td>Buddhist canon</td><td>Free via GitHub; CC BY-NC-SA 3.0 Taiwan, with exceptions</td><td>TEI P5; very well curated; commercial use only with permission. Checked</td></tr>
-<tr><td><a href="https://ctext.org/">Chinese Text Project</a></td><td>About 25 million pages with OCR, plus corrected texts</td><td>Reading free; <a href="https://ctext.org/tools/api">API and Python module by subscription</a>, usually via the institution</td><td>Observe the terms of use: scraping violates them. Crowdsourced, quality varies. Checked</td></tr>
+<tr><td><a href="https://github.com/kanripo">Kanseki Repository (Kanripo)</a></td><td>Comprehensive premodern collection; 9,355 repositories, one per work</td><td>Free via GitHub; CC BY-SA 4.0 according to the organisation page</td><td>Own text files with version control; several versions possible. Checked</td></tr>
+<tr><td><a href="https://github.com/cbeta-org/xml-p5">CBETA</a></td><td>Buddhist canon</td><td>Free via GitHub; CC BY-NC-SA 3.0 Taiwan, with exceptions</td><td>TEI (Text Encoding Initiative) P5; very well curated; commercial use only with permission. Checked</td></tr>
+<tr><td><a href="https://ctext.org/">Chinese Text Project (ctext)</a></td><td>About 25 million pages with OCR, plus corrected texts</td><td>Reading free; <a href="https://ctext.org/tools/api">API and Python module by subscription</a>, usually via the institution</td><td>Observe the terms of use: scraping violates them. Crowdsourced, quality varies. Checked</td></tr>
 <tr><td><a href="https://hanchi.ihp.sinica.edu.tw/">Scripta Sinica</a></td><td>Classics, focus on history</td><td>Free partial version and licensed version</td><td>Often offered by institutions. Secondary</td></tr>
 <tr><td><a href="https://doi.org/10.7910/DVN/GDYFAG">Harvard Dataverse corpus for Vierthaler 2016</a></td><td>Texts from the Ming and Qing</td><td>Probably free</td><td>Compiled for stylometry; the dataset itself not checked. Secondary</td></tr>
-<tr><td>Daizhige (殆知阁)</td><td>About 15,694 classical books according to Blouin et al.; basis of GuwenBERT</td><td>Open; origin and rights unclear</td><td>Widely used for training, which is exactly why the question of origin should be asked. Secondary</td></tr>
-<tr><td>維基文庫 (Chinese Wikisource)</td><td>Mixed texts</td><td>Free; probably CC BY-SA</td><td>Mixed quality. Not checked</td></tr>
-<tr><td>識典古籍 (Shidianguji)</td><td>Platform with AI-assisted indexing</td><td>Open</td><td>Access, provider and conditions not checked</td></tr>
-<tr><td>中国基本古籍库, local gazetteers (Erudition); 鼎秀古籍全文检索平台 (now 文心阁)</td><td>Very large collections</td><td>Licence, also via CrossAsia (which only links to the database)</td><td>Commercial. Text from OCR on facsimiles, only provisionally checked: compare with the image (Lu 2022). Secondary</td></tr>
+<tr><td><a href="https://github.com/garychowcmu/daizhigev20">Daizhige (殆知阁)</a></td><td>About 15,694 classical books according to Blouin et al.; basis of GuwenBERT</td><td>Open; origin and rights unclear</td><td>Widely used for training, which is exactly why the question of origin should be asked. Secondary</td></tr>
+<tr><td><a href="https://zh.wikisource.org/">維基文庫 (Chinese Wikisource)</a></td><td>Mixed texts</td><td>Free; probably CC BY-SA</td><td>Mixed quality. Not checked</td></tr>
+<tr><td><a href="https://www.shidianguji.com/">識典古籍 (Shidianguji)</a></td><td>Platform with AI-assisted indexing</td><td>Open</td><td>Access, provider and conditions not checked</td></tr>
+<tr><td>中国基本古籍库, local gazetteers (<a href="http://www.er07.com/">Erudition</a>); 鼎秀古籍全文检索平台 (now 文心阁)</td><td>Very large collections</td><td>Licence, also via CrossAsia (which only links to the database)</td><td>Commercial. Text from OCR on facsimiles, only provisionally checked: compare with the image (Lu 2022). Secondary</td></tr>
 <tr><td>中华经典古籍库 (Zhonghua shuju)</td><td>Edited texts from Zhonghua shuju and others</td><td>Licence</td><td>Text from editions, not OCR; facsimile alongside, automatic punctuation; most accurate according to Lu 2022. Secondary</td></tr>
 </tbody></table>
 </div>
@@ -241,8 +242,8 @@
 <tr><td>Shenbao, Green Apple</td><td>Shenbao 1872–1949, about 2 million articles</td><td>Licence; via CrossAsia</td><td>Yes; according to Blouin et al. typed rather than OCR</td></tr>
 <tr><td>CNBKSY (全国报刊索引)</td><td>About 25,000 titles 1911–1949, late Qing, 120,000 books</td><td>Licence, individual packages; via CrossAsia only in part</td><td>Partly; marked as OCR or full text. The main example of the 全文 problem</td></tr>
 <tr><td>Modern China Textual Database (HistText)</td><td>Large collection for ENP-China</td><td>Open, request may be needed</td><td>Yes; closely tied to HistText. Access not checked</td></tr>
-<tr><td>CNKI</td><td>Research literature</td><td>Licence</td><td>Yes, mostly; for research literature, not for sources</td></tr>
-<tr><td>Sinica Corpus, CCL, BCC</td><td>Language corpora, partly historical</td><td>Open or with an account</td><td>Yes; corpus linguistics, not work with sources. Not checked</td></tr>
+<tr><td><a href="https://www.cnki.net/">CNKI</a></td><td>Research literature</td><td>Licence</td><td>Yes, mostly; for research literature, not for sources</td></tr>
+<tr><td><a href="http://asbc.iis.sinica.edu.tw/">Sinica Corpus</a>, CCL, <a href="https://bcc.blcu.edu.cn/">BCC</a></td><td>Language corpora, partly historical</td><td>Open or with an account</td><td>Yes; corpus linguistics, not work with sources. Not checked</td></tr>
 </tbody></table>
 </div>
 
@@ -252,7 +253,7 @@
 <thead><tr><th>Dataset</th><th>Content</th><th>Access</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td><a href="https://zenodo.org/records/17952993">Armand 2025</a></td><td>Article separation in the Shenbao</td><td>Zenodo</td><td>Ground truth for articles</td></tr>
-<tr><td><a href="https://gitlab.com/enpchina/ENP-NER">ENP-NER</a></td><td>NER and linking, newspapers 1872–1949 and biographies</td><td>GitLab; training part open, gold annotations of the test set later</td><td>Check the licence</td></tr>
+<tr><td><a href="https://gitlab.com/enpchina/ENP-NER">ENP-NER</a></td><td>NER (named entity recognition) and linking, newspapers 1872–1949 and biographies</td><td>GitLab; training part open, gold annotations of the test set later</td><td>Check the licence</td></tr>
 <tr><td>CBDB</td><td>Persons, relations</td><td>Free</td><td>No full text, but often the better basis for networks</td></tr>
 <tr><td>MTHv2, M5HisDoc, HisDoc1B</td><td>OCR data</td><td>Non-commercial, partly on application</td><td>Check the conditions of each dataset</td></tr>
 </tbody></table>
@@ -264,9 +265,9 @@
 <thead><tr><th>Resource</th><th>Content</th><th>Access</th></tr></thead>
 <tbody>
 <tr><td><a href="https://hojishinbun.hoover.org/">Hōji Shinbun</a></td><td>Over 1.1 million images of diaspora newspapers</td><td>Free, with OCR, parts only for Stanford; users correct the OCR</td></tr>
-<tr><td>Aozora Bunko</td><td>Modern literature</td><td>Free; not checked</td></tr>
+<tr><td><a href="https://www.aozora.gr.jp/">Aozora Bunko</a></td><td>Modern literature</td><td>Free; not checked</td></tr>
 <tr><td>Minna de Honkoku</td><td>Kuzushiji transcriptions</td><td>Data open; check the licence</td></tr>
-<tr><td>NDL</td><td>Digital collections, OCR text and tools</td><td>Partly free; not checked</td></tr>
+<tr><td><a href="https://www.ndl.go.jp/en/">NDL</a></td><td>Digital collections, OCR text and tools</td><td>Partly free; not checked</td></tr>
 </tbody></table>
 </div>
 <p><strong>Key point:</strong> not everything that can be searched may also be analysed.</p>
