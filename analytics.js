@@ -3,7 +3,7 @@
 (function () {
   var ID = "G-G8LHW0T9G8", KEY = "ecpo-analytics";
   if (location.hostname !== "hcts-hra.github.io") return;               // count the live site only
-  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;  // respect DNT / GPC
+  if (navigator.globalPrivacyControl) return;                           // respect Global Privacy Control
 
   function choice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
