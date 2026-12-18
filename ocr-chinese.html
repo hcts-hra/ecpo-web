@@ -15,18 +15,18 @@
 <h2>About this page</h2>
 <p>This page and the handouts below were prepared and written for a session in a seminar at Heidelberg University (winter term 2026/27) and are published here for everyone who works with Chinese sources. They were written by Matthias Arnold with the support of Claude Code. Examples come mostly from the newspaper <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1"><em>Jing bao</em> 晶報</a> in ECPO. <br/>
     NOTE: A number of statements are just rough estimates and not all have been measured; they are marked as such. The test figures are small samples. <br/>
-    Status: 18 December 2026. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br/>
-You can <a href="assets/ocr/ocr-chinese.pdf">download this page</a> (PDF of this page, for printing and citing).</p>
+    Status: 18 December 2026. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/ocr/ocr-chinese.pdf">Download this page</a></p>
 </article>
 
 <article class="entry">
 <h1>Why bother, and where to start</h1>
 <p>You want to have your image scans transformed to text - searchable and countable. But to a computer, a scan is only a table of numbers. This is where text recognition comes in.<br/>
-    Ask first: What do you want to achieve (what do wou want to do with the text later), and does the text perhaps already exists as digital form? <br/>
-    Suggestions for a first attempt (and clarify first whether the material may go to an external service like text recognition):</p>
+    Ask first: What do you want to achieve (do with the text later), and does the text already exists in digital form? <br/>
+    Suggestions for a first attempt (and do clarify whether your material may be sent to/processed by an external service): <br/>
+<strong>Does the text already exist?</strong> Check repositories like Kanripo, CBETA, ctext, CrossAsia, cf. <a href="assets/ocr/ocr-references-and-links.pdf#page=2">References and links, section 6</a> (PDF)</p>. 
+<p>If not, try these approaches / tools / platforms:</p>
 <ul class="plain">
-<li><strong>Does the text already exist?</strong> Check repositories like Kanripo, CBETA, ctext, CrossAsia, cf. <a href="assets/ocr/ocr-references-and-links.pdf#page=2">References and links, section 6</a> (PDF)</li>
-<li><strong>Modern print:</strong> ABBYY FineReader; PDF24 for searchable PDFs</li>
+<li><strong>Modern print:</strong> ABBYY FineReader; PDF24, OCR4all</li>
 <li><strong>Woodblock print:</strong> ASCDC platform (Taiwan) or 古籍酷 (PRC)</li>
 <li><strong>Newspaper, vertical:</strong> a language model on single article crops, with the image alongside; larger amounts need layout recognition</li>
 <li><strong>Handwriting:</strong> Transkribus or eScriptorium, usually with your own model</li>
@@ -35,18 +35,20 @@ You can <a href="assets/ocr/ocr-chinese.pdf">download this page</a> (PDF of this
 </article>
 
 <article class="entry">
-<h2>What the computer sees, and what the terms mean</h2>
-<p><strong>OCR</strong> reads print, <strong>HTR</strong> handwriting; <strong>ATR</strong> (automatic text recognition) is the umbrella term and also covers layout and structure. A trained model assigns image regions to characters from a fixed inventory. It can only output what it knows, and it learns from the examples it has seen.</p>
+<h1>What the computer sees, and what the terms mean</h1>
+<p><strong>OCR</strong> (<strong>O</strong>ptical <strong>C</strong>haracter <strong>R</strong>ecognition) reads print, <strong>HTR</strong> (<strong>H</strong>andwritten <strong>T</strong>ext <strong>R</strong>ecognition) handwriting; <strong>ATR</strong> ( <strong>A</strong>utomatic <strong>T</strong>ext <strong>R</strong>ecognition) is the umbrella term and also covers layout and structure.</p>
+<p>A trained model assigns image regions to characters from a fixed inventory. It can only output what it knows, and it learns from the examples it has seen.</p>
 <figure class="fig">
 <img src="assets/ocr/pixel-example.png" alt="The character 永 at 96, 48, 24, 12 and 8 pixels, as grey values and as black-and-white at three thresholds; below it 已 and 己 in grey and black-and-white" width="700">
-<figcaption>Synthetic example, made from a computer font, not from a scan: 永 at falling resolution, then as black and white at three thresholds. Below, 己 as grey and black-and-white: small differences in the numbers can decide between two characters. The example shows the principle, not the quality of any real tool.</figcaption>
+<figcaption>Synthetic example (from a computer font): 永 at falling resolution, then as black and white at three thresholds. Below, 己 as grey and black-and-white: small differences in the numbers can decide between two characters. The example shows the principle, not the quality of any real tool.</figcaption>
 </figure>
-<p>The chain: scan → preprocessing → layout → lines and characters → recognition → post-processing → correction → assembly into units of meaning → evaluation → data format. Every step involves decisions that change the text. The outline transfers to other materials; models and rules do not.</p>
+<p>The steps in the chain: scan → preprocessing → layout → lines and characters → recognition → post-processing → correction → assembly into semantic units → evaluation → data format. Every step involves decisions that change the text. The outline can be applied to other materials; models and rules do not.</p>
 </article>
 
 <article class="entry">
-<h2>What can you expect?</h2>
-<p><strong>Rough estimates, only partly measured, not a ranking.</strong> Not “How old is it?” but “How was it produced, and in what form do I have it?”</p>
+<h1>What can you expect?</h1>
+
+<p>Not “How old is it?” but “How was it produced, and in what form do I have it?” (Rough estimates, not a ranking)</p>
 <table class="status">
 <thead><tr><th>Production, rough period</th><th>What determines the processing</th><th>Expectation</th></tr></thead>
 <tbody>
@@ -61,8 +63,8 @@ You can <a href="assets/ocr/ocr-chinese.pdf">download this page</a> (PDF of this
 </article>
 
 <article class="entry">
-<h2>What does a number mean?</h2>
-<p>The character error rate (CER) counts wrong, missing and extra characters per character of the source and can exceed 100%.</p>
+<h1>What does a number mean?</h1>
+<p>The character error rate (CER) counts wrong, missing and extra characters per character of the source and can exceed 100%. Examples:</p>
 <table class="status">
 <thead><tr><th>CER</th><th>Measured on</th></tr></thead>
 <tbody>
@@ -71,12 +73,37 @@ You can <a href="assets/ocr/ocr-chinese.pdf">download this page</a> (PDF of this
 <tr><td>15.8%</td><td>Not adapted, <em>Jing bao</em> 1939: ignoring punctuation and variants</td></tr>
 <tr><td>24.4%</td><td>The same output, counted literally</td></tr>
 </tbody></table>
-<p>These numbers cannot be compared directly. What counts is the rate on <strong>your</strong> material.</p>
+<p>Note: These numbers cannot be compared directly. What counts is the rate on <strong>your</strong> material.</p>
 </article>
 
 <article class="entry">
-<h2>A small test with simple tools</h2>
-<p><strong>Small samples, not a ranking.</strong> The tests were run with Claude, which also tested itself, on pages of the <em>Jing bao</em> in ECPO (for example <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=20&amp;ispage=1">no. 3795 of 21 April 1939</a> and <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=21&amp;ispage=1">no. 3796</a>), whose ground truth is available, and on an English newspaper of 1836.</p>
+<h1>A small test with simple tools</h1>
+<p>The numbers come from small sample tests run with Claude, which also tested itself, on pages of the <em>Jing bao</em> in ECPO (for example <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=20&amp;ispage=1">no. 3795 of 21 April 1939</a> and <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=21&amp;ispage=1">no. 3796</a>), whose ground truth is available, and on an English newspaper of 1836.</p>
+<p><strong>The example from the session</strong> (<a href="assets/ocr/ocr-exercise-handout.pdf">handout</a>, PDF): <em>Jing bao</em> no. 3795, 21 April 1939, p. 2, read by Claude (Opus 5.5, 9 November 2026). Compare the output with the page, column by column from right to left: where do they differ, and is it an error?</p>
+<figure class="fig">
+<div class="colimg"><div class="colnums" aria-hidden="true"><span style="left:3.5%">20</span><span style="left:8.4%">19</span><span style="left:13.3%">18</span><span style="left:18.2%">17</span><span style="left:23.1%">16</span><span style="left:28.0%">15</span><span style="left:32.9%">14</span><span style="left:37.7%">13</span><span style="left:42.6%">12</span><span style="left:47.5%">11</span><span style="left:52.4%">10</span><span style="left:57.3%">9</span><span style="left:62.2%">8</span><span style="left:67.1%">7</span><span style="left:72.0%">6</span><span style="left:76.9%">5</span><span style="left:81.8%">4</span><span style="left:86.7%">3</span><span style="left:91.6%">2</span><span style="left:96.5%">1</span></div>
+<div class="imgwrap"><img src="assets/ocr/jb3795-p2-crop.png" alt="Detail of the Jing bao, 21 April 1939, p. 2: twenty vertical columns of a court report in print" width="1292" height="450"><span class="hlbox" data-key="k1" style="left:50.21%;top:27.11%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k2" style="left:45.32%;top:16.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k3" style="left:25.74%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k4" style="left:25.74%;top:80.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k5" style="left:15.94%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k6" style="left:6.15%;top:80.44%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k7" style="left:35.53%;top:5.78%;width:4.49%;height:10.67%"></span><span class="hlbox" data-key="k8" style="left:15.94%;top:69.78%;width:4.49%;height:10.67%"></span></div></div>
+<figcaption>The page: detail of <em>Jing bao</em> no. 3795, p. 2 (image: ECPO, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Columns are numbered 1 to 20 from the right.</figcaption>
+</figure>
+<p>The output, in the same column order and with the same numbers:</p>
+<div class="colout" lang="zh-Hant"><div><span class="n">1</span><span class="t">貴州路一四九號</span></div><div><span class="n">2</span><span class="t">興和祥煙兌店分號</span></div><div><span class="n">3</span><span class="t">經理甬人楊勳台、</span></div><div><span class="n">4</span><span class="t">（三十一歲）於本</span></div><div><span class="n">5</span><span class="t">年三月廿七日、至</span></div><div><span class="n">6</span><span class="t">四月十四日之間、</span></div><div><span class="n">7</span><span class="t">連續假職務上之機</span></div><div><span class="n">8</span><span class="t">會、向浙江興業銀</span></div><div><span class="n">9</span><span class="t">行、匯中銀行、提</span></div><div><span class="n">10</span><span class="t">取存<span class="hl" data-key="k1">款</span>二千餘元、</span></div><div><span class="n">11</span><span class="t">又<span class="hl" data-key="k2">謊</span>稱分號營業不</span></div><div><span class="n">12</span><span class="t">佳、週轉不靈、向</span></div><div><span class="n">13</span><span class="t"><span class="hl" data-key="k7">總</span>號又借國幣四百</span></div><div><span class="n">14</span><span class="t">元、近被該號主人</span></div><div><span class="n">15</span><span class="t"><span class="hl" data-key="k3">我</span>承灝查出、報<span class="hl" data-key="k4">告</span></span></div><div><span class="n">16</span><span class="t">老閘捕房、將楊勳</span></div><div><span class="n">17</span><span class="t"><span class="hl" data-key="k5">合</span>拘獲、昨晨<span class="hl" data-key="k8">解</span>第</span></div><div><span class="n">18</span><span class="t">一特院刑一庭、依</span></div><div><span class="n">19</span><span class="t">侵占罪起訴、由<span class="hl" data-key="k6">婁</span></span></div><div><span class="n">20</span><span class="t">推事蒞庭提訊、被</span></div></div>
+<details class="solution">
+<summary>Show the differences</summary>
+<p>Point at a row (or tab to it) to mark the character in the image and in the output.</p>
+<table class="status">
+<thead><tr><th>Column</th><th>Page</th><th>Output</th><th>Error?</th><th>Comment</th></tr></thead>
+<tbody>
+<tr data-key="k1" tabindex="0"><td>10</td><td>欵</td><td>款</td><td>variant, by rule</td><td>In a diplomatic transcription an error; for searching usually wanted.</td></tr>
+<tr data-key="k2" tabindex="0"><td>11</td><td>諉</td><td>謊</td><td>yes</td><td>The common 謊稱 stands in for the printed 諉稱. It reads smoothly.</td></tr>
+<tr data-key="k7" tabindex="0"><td>13</td><td>緫</td><td>總</td><td>variant, by rule</td><td>Same kind as 欵 and 吿: a normalisation that has to be decided beforehand. Easy to overlook, because the ground truth has the normal form as well.</td></tr>
+<tr data-key="k3" tabindex="0"><td>15</td><td>戎</td><td>我</td><td>yes, changes the sense</td><td>A rare family name becomes “I”. Hard to notice without the image.</td></tr>
+<tr data-key="k4" tabindex="0"><td>15</td><td>吿</td><td>告</td><td>variant, by rule</td><td>Like 欵: a normalisation that has to be decided beforehand.</td></tr>
+<tr data-key="k5" tabindex="0"><td>17</td><td>台</td><td>合</td><td>yes (name)</td><td>Not certain on the scan; the name in column 3 speaks for 台: context against image.</td></tr>
+<tr data-key="k8" tabindex="0"><td>17</td><td>觧</td><td>解</td><td>variant, by rule</td><td>Same kind. The scan is small and blurred here, so the reading 觧 is not certain.</td></tr>
+<tr data-key="k6" tabindex="0"><td>19</td><td>姜</td><td>婁</td><td>yes (name)</td><td>The judge gets a different name. Can only be checked on the image.</td></tr>
+</tbody></table>
+<p>141 characters without punctuation. Compared with the ECPO ground truth there are 6 differences (4.3% CER), because the ground truth has the normal form for 緫 and 解; compared with the printed page there are 8 (5.7%). Without the four variant forms 4 differences remain (2.8%). Punctuation: no differences. The differences were found by Claude on enlarged columns; a second person has not checked them.</p>
+</details>
 <ul class="plain">
 <li>Windows text recognition read the English print of 1836, enlarged twofold, at 9–14% CER depending on the measure; about a quarter of the words were still missing. On the vertical <em>Jing bao</em> it failed even on cropped articles (about 95%).</li>
 <li>Language models read eight random article crops well: Claude at 2.7% CER, a small Gemini model at 4.4%, though it output the columns the wrong way round in one further block. Plausible things appear that are not there (華中 → 滬中).</li>
@@ -164,6 +191,21 @@ You can <a href="assets/ocr/ocr-chinese.pdf">download this page</a> (PDF of this
 <p class="more"><a href="topics.html">Back to the topics</a></p>
 </div></main>
 <footer id="footer"></footer>
+<script>
+document.querySelectorAll('tr[data-key]').forEach(function (row) {
+  var key = row.getAttribute('data-key');
+  function mark(on) {
+    document.querySelectorAll('[data-key="' + key + '"].hl, [data-key="' + key + '"].hlbox').forEach(function (el) {
+      el.classList.toggle('on', on);
+    });
+    row.classList.toggle('on', on);
+  }
+  row.addEventListener('mouseenter', function () { mark(true); });
+  row.addEventListener('mouseleave', function () { mark(false); });
+  row.addEventListener('focus', function () { mark(true); });
+  row.addEventListener('blur', function () { mark(false); });
+});
+</script>
 <script src="news.js"></script>
 <script src="updates.js"></script>
 <script src="topics.js"></script>
