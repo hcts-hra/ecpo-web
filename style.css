@@ -91,3 +91,10 @@ details.solution summary { cursor: pointer; }
 #consent p { margin: 0; max-width: 60em; }
 #consent .filter { color: #222; }
 #consent .filter[data-v="yes"] { background: #5d87b7; color: #fff; }
+
+.tablewrap { overflow-x: auto; }
+.tablewrap table.status { min-width: 560px; }
+.entry ol.plain { margin: 8px 0 0; padding-left: 22px; }
+.entry ol.plain li { margin: 3px 0; }
+.entry h3 { font-size: 1rem; }
+code { font-size: .9em; }
