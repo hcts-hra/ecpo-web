@@ -1,6 +1,8 @@
 // Information pages, newest first. PUBLIC FILE (same rules as updates.js).
 // One entry per page: copy topic-template.html to the file named here.
 window.ECPO_TOPICS = [
+  { file: "ocr-chinese.html", title: "Text recognition for Chinese sources", date: "2026-12-18",
+    text: "What to expect from OCR, HTR and language models on Chinese material, what to prepare, and when ground truth is needed. With handouts to download." },
   { file: "full-text.html", title: "Full texts in ECPO", date: "2026-12-15",
     text: "Where full texts come from, how they are shown, and which periodicals have them." }
 ];

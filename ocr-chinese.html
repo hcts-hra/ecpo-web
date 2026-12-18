@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text recognition for Chinese sources – ECPO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="topics">
+<header id="header"></header>
+<section class="band"><div class="row"><h1>Text recognition for Chinese sources</h1><p>What has to be in place for automatic text recognition to achieve something for your research or your project?</p></div></section>
+<main><div class="row">
+
+<article class="entry">
+<h2>About this page</h2>
+<p>This page and the handouts below were prepared and written for a session in a seminar at Heidelberg University (winter term 2026/27) and are published here for everyone who works with Chinese sources. They were written by Matthias Arnold with the support of Claude Code (an AI assistant). Examples come mostly from the newspaper <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1"><em>Jing bao</em> 晶報</a> in ECPO. <strong>Many statements are rough estimates and not all have been measured</strong>; they are marked as such. The test figures are small samples. Status: 18 December 2026. Licence: CC BY 4.0.</p>
+</article>
+
+<article class="entry">
+<h2>Why bother, and where to start</h2>
+<p>To a computer, a scan is only a table of numbers. Text makes it searchable and countable. Ask first: What do you want to do, and does the text already exist? Only if it does not does text recognition come into play. Suggestions for a first attempt, mostly untested, to be checked on a sample (and clarify first whether the material may go to an external service):</p>
+<ul class="plain">
+<li><strong>Does the text already exist?</strong> Kanripo, CBETA, ctext, CrossAsia</li>
+<li><strong>Modern print:</strong> ABBYY FineReader; PDF24 for searchable PDFs</li>
+<li><strong>Woodblock print:</strong> ASCDC platform (Taiwan) or 古籍酷 (PRC)</li>
+<li><strong>Newspaper, vertical:</strong> a language model on single article crops, with the image alongside; larger amounts need layout recognition</li>
+<li><strong>Handwriting:</strong> Transkribus or eScriptorium, usually with your own model</li>
+<li><strong>Cursive, seal script, oracle bones:</strong> type it up or use existing editions</li>
+</ul>
+</article>
+
+<article class="entry">
+<h2>What the computer sees, and what the terms mean</h2>
+<p><strong>OCR</strong> reads print, <strong>HTR</strong> handwriting; <strong>ATR</strong> (automatic text recognition) is the umbrella term and also covers layout and structure. A trained model assigns image regions to characters from a fixed inventory. It can only output what it knows, and it learns from the examples it has seen.</p>
+<figure class="fig">
+<img src="assets/ocr/pixel-example.png" alt="The character 永 at 96, 48, 24, 12 and 8 pixels, as grey values and as black-and-white at three thresholds; below it 已 and 己 in grey and black-and-white" width="700">
+<figcaption>Synthetic example, made from a computer font, not from a scan: 永 at falling resolution, then as black and white at three thresholds. Below, 己 as grey and black-and-white: small differences in the numbers can decide between two characters. The example shows the principle, not the quality of any real tool.</figcaption>
+</figure>
+<p>The chain: scan → preprocessing → layout → lines and characters → recognition → post-processing → correction → assembly into units of meaning → evaluation → data format. Every step involves decisions that change the text. The outline transfers to other materials; models and rules do not.</p>
+</article>
+
+<article class="entry">
+<h2>What can you expect?</h2>
+<p><strong>Rough estimates, only partly measured, not a ranking.</strong> Not “How old is it?” but “How was it produced, and in what form do I have it?”</p>
+<table class="status">
+<thead><tr><th>Production, rough period</th><th>What determines the processing</th><th>Expectation</th></tr></thead>
+<tbody>
+<tr><td>Oracle bones, seal script, rubbings</td><td>Unencoded characters, different forms, little data</td><td>Standard tools fail</td></tr>
+<tr><td>Handwriting, all periods</td><td>Hand, ductus, cursive</td><td>Regular script possible, cursive very weak</td></tr>
+<tr><td>Woodblock print, Tang to 19th c.</td><td>Carved forms, variants, commentary</td><td>Good with specialised models</td></tr>
+<tr><td>Movable type and lithography, 19th c. to 1980s</td><td>Dense layout, poor printing, microfilm</td><td>Characters partly usable, articles are the bottleneck; lithography untested</td></tr>
+<tr><td>Computer typesetting, from the 1980s</td><td>Fonts, clear layout</td><td>Mostly good, weaker when vertical</td></tr>
+<tr><td>Born-digital</td><td>Text often already exists</td><td>Usually no OCR needed</td></tr>
+</tbody></table>
+<p>The periods and expectations in this table have not yet been checked by subject specialists; treat them as a starting point for discussion.</p>
+</article>
+
+<article class="entry">
+<h2>What does a number mean?</h2>
+<p>The character error rate (CER) counts wrong, missing and extra characters per character of the source and can exceed 100%.</p>
+<table class="status">
+<thead><tr><th>CER</th><th>Measured on</th></tr></thead>
+<tbody>
+<tr><td>0.92%</td><td>AnandaSky, Buddhist prints: ready-made line images, normalised reference</td></tr>
+<tr><td>5.86%</td><td>AnandaSky, fine-tuned, EvaHan 2026, print: prescribed test data</td></tr>
+<tr><td>15.8%</td><td>Not adapted, <em>Jing bao</em> 1939: ignoring punctuation and variants</td></tr>
+<tr><td>24.4%</td><td>The same output, counted literally</td></tr>
+</tbody></table>
+<p>These numbers cannot be compared directly. What counts is the rate on <strong>your</strong> material.</p>
+</article>
+
+<article class="entry">
+<h2>A small test with simple tools</h2>
+<p><strong>Small samples, not a ranking.</strong> The tests were run with Claude, which also tested itself, on pages of the <em>Jing bao</em> in ECPO (for example <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=20&amp;ispage=1">no. 3795 of 21 April 1939</a> and <a href="https://ecpo.cats.uni-heidelberg.de/ecpo/publications.php?magid=1&amp;isid=21&amp;ispage=1">no. 3796</a>), whose ground truth is available, and on an English newspaper of 1836.</p>
+<ul class="plain">
+<li>Windows text recognition read the English print of 1836, enlarged twofold, at 9–14% CER depending on the measure; about a quarter of the words were still missing. On the vertical <em>Jing bao</em> it failed even on cropped articles (about 95%).</li>
+<li>Language models read eight random article crops well: Claude at 2.7% CER, a small Gemini model at 4.4%, though it output the columns the wrong way round in one further block. Plausible things appear that are not there (華中 → 滬中).</li>
+<li>Neither managed the whole page: reduced in size, Claude read only about 8% of the text; at high resolution Gemini produced the full amount, but almost only wrong and invented text.</li>
+</ul>
+<p>So enter articles one at a time and always check against the image.</p>
+</article>
+
+<article class="entry">
+<h2>Ground truth: when and why?</h2>
+<p>Ground truth is the verified reference text. It serves for <strong>measuring</strong> and for <strong>training</strong>, each with separate data. Nobody needs it in everyday use. ECPO has such a text for the <em>Jing bao</em>, see <a href="full-text.html">Full texts in ECPO</a>.</p>
+<table class="status">
+<thead><tr><th></th><th>Measuring: do I need to know the error rate?</th><th>Training: is an existing model good enough?</th></tr></thead>
+<tbody>
+<tr><td><strong>Everyday use</strong></td><td>No, a look at the image is enough</td><td>No ground truth of your own, try another tool if needed</td></tr>
+<tr><td><strong>Own research</strong></td><td>For finding often not, but then missed hits go unnoticed; for counting yes: a small sample</td><td>Only if the sample shows it is not good enough</td></tr>
+<tr><td><strong>Project</strong></td><td>Yes, systematically</td><td>Depends on material and goal</td></tr>
+</tbody></table>
+<p><strong>Rules are research decisions:</strong> After 爲 → 為, a search finds the passage only if it also looks for 為; in a diplomatic edition it is an error. 云 → 雲 changes the meaning: “it is said” becomes “cloud”.</p>
+</article>
+
+<article class="entry">
+<h2>What you need to prepare</h2>
+<p><strong>a) For your own research</strong></p>
+<ul class="plain">
+<li>Clarify the purpose: find, read, count or edit?</li>
+<li>Classify the material: printing technique, period, original or microfilm</li>
+<li>Do you need to know the error rate? Then look for a dataset (check period, technique, rules, licence) or transcribe a small sample yourself</li>
+<li>Set rules: variants, punctuation, illegible passages, commentary</li>
+<li>Compare several tools on the sample, image size included</li>
+<li>Weigh the effort against copying by hand or targeted reading</li>
+<li>May the material go to an external service?</li>
+<li>Record model, version, prompt and date</li>
+</ul>
+<p style="margin-top:14px"><strong>b) For a sustainable project</strong>, in addition</p>
+<ul class="plain">
+<li><strong>Scans:</strong> at least 300 ppi if the smallest character is 1.5 mm or larger, 400 ppi from 1.0 mm (DFG 2022); test dense script yourself. Keep unedited <strong>masters</strong>: the OCR will be run again</li>
+<li>Document <strong>provenance</strong>: original or microfilm, stable identifiers</li>
+<li><strong>Formats:</strong> UTF-8, ALTO or PAGE with coordinates, TEI for structure</li>
+<li>Document <strong>ground truth and models</strong> with rules, training data, version and licence</li>
+<li>Measure <strong>quality</strong> and state the method</li>
+<li>Clarify <strong>rights</strong> early; plan for <strong>reading skills</strong> and time for correction</li>
+<li>Settle <strong>maintenance</strong>: repository, responsibility after the project ends</li>
+<li><strong>Test:</strong> could someone continue without you in ten years?</li>
+</ul>
+</article>
+
+<article class="entry">
+<h2>Warning signs</h2>
+<ul class="plain">
+<li><strong>No hit does not mean “not there”.</strong> At 15.8% CER, a three-character name is, purely by calculation, error-free in only about 60% of cases (assuming independent errors; an illustration, not a measurement); an exact search misses the rest.</li>
+<li><strong>Fluent text is not necessarily correct text.</strong> Language models fill in, modernise and invent.</li>
+<li><strong>A single percentage without its conditions says little.</strong> Ground truth can have errors and gaps too: in a benchmark for old prints, one page lacks two columns and a sequence of 15 characters; on a table of contents, a correct reading would get over 80% CER. Two defensible reading orders of the same page already differ by 69%. (These checks rest on a reading of the image by Claude; individual characters have not been checked by a person.)</li>
+<li><strong>全文 does not always mean full text:</strong> check whether text really exists, how it was made and whether you may use it.</li>
+</ul>
+</article>
+
+<article class="entry">
+<h2>And then?</h2>
+<p>What you need besides text depends on the goal. Stylometry needs secure attributions and consistent normalisation, network analysis needs articles or other units, named entity recognition and a definition of “relation”, topic modelling needs segments. Do structured data already exist, such as CBDB? Then OCR may not be the best route at all. What works with images, coordinates, character strings and tables mostly transfers; be careful with anything that presupposes spaces, dictionaries, stop words or modern language models.</p>
+</article>
+
+<article class="entry">
+<h2>Downloads</h2>
+<p>All three are two-page A4 sheets under CC BY 4.0; the English texts are the same as on this page, with more detail.</p>
+<ul class="plain">
+<li><a href="assets/ocr/ocr-handout.pdf">Handout: What can text recognition do, and what do you need to prepare?</a> (PDF)</li>
+<li><a href="assets/ocr/ocr-handout-language-models.pdf">Handout: Language models on Chinese material</a> (PDF; measured values, typical errors, costs and special tools; prices as of 9 December 2026; prices may have changed)</li>
+<li><a href="assets/ocr/ocr-references-and-links.pdf">References and links</a> (PDF; literature, tools, repositories)</li>
+</ul>
+</article>
+
+<article class="entry">
+<h2>Further reading</h2>
+<p>Sturgeon 2018 · Arnold, Paterson, Xie 2023 · Wang, Yu 2026 · Bao Weimin 包伟民, “数字人文及其对历史学的新挑战”, 《史学月刊》 2018 · Xie Jia 谢佳, Ye Shumin 叶淑敏, “民国报纸文本基准真值制作的挑战与思考——以《晶报》为例”, 《数字人文研究》 2023, no. 4 · DFG Practical Guidelines on Digitisation 2022, section 3.4 (<a href="https://doi.org/10.5281/zenodo.7561148">English version</a>) · DARIAH-Campus: <em>Automatic Text Recognition Made Easy</em></p>
+</article>
+
+<p class="more"><a href="topics.html">Back to the topics</a></p>
+</div></main>
+<footer id="footer"></footer>
+<script src="news.js"></script>
+<script src="updates.js"></script>
+<script src="topics.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
