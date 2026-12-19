@@ -3,6 +3,12 @@
 // text may contain simple HTML such as <a href="https://...">link</a>.
 window.ECPO_NEWS = [
   {
+    date: "2026-12-19",
+    cat: "Project",
+    title: "Video tutorials on automatic text recognition, and an updated reference list",
+    text: "The <a href='ocr-chinese.html'>text recognition page</a> now recommends the video tutorials of the Harmonising ATR project (in English, with subtitles in English, German and French), and the <a href='assets/ocr/ocr-references-and-links.pdf'>references and links sheet</a> has been updated accordingly."
+  },
+  {
     date: "2026-12-18",
     cat: "Project",
     title: "New topic page: OCR tools, services and repositories for Chinese sources",
